@@ -231,20 +231,19 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
-    slug: "custos",
-    name: "Custos",
+    slug: "mandate",
+    name: "Mandate",
     tagline: "Runtime control for AI agents",
     category: "AI Governance",
     status: "in-development",
     year: "2026",
-    logo: "/brand/custos-mark.svg",
-    accent: "var(--custos-rust)",
+    accent: "var(--mandate-rust)",
     accentInk: "#16181D",
     background: "linear-gradient(135deg, #F4F1EA 0%, #E6D3C4 100%)",
     description:
-      "Custos sits between a company's AI agents and the tools they use. Every call is identified, checked against policy, recorded in a tamper-evident log, and then allowed, blocked or held for a human — before it happens, not after.",
+      "Mandate sits between a company's AI agents and the tools they use. Every call is identified, checked against policy, recorded in a tamper-evident log, and then allowed, blocked or held for a human — before it happens, not after.",
     expertLayer:
-      "Built as infrastructure, not a chatbot: a single Rust gateway that runs inside the customer's network, default-deny Cedar policies, hash-chained audit records with keyed hashing of arguments for GDPR, and fail-closed behaviour on every error path. The gateway is open source; Custos Control adds agent management, human approvals and evidence exports for the EU AI Act, NIS2 and GDPR.",
+      "Built as infrastructure, not a chatbot: a single Rust gateway that runs inside the customer's network, default-deny Cedar policies, hash-chained audit records with keyed hashing of arguments for GDPR, and fail-closed behaviour on every error path. The gateway is open source; Mandate Control adds agent management, human approvals and evidence exports for the EU AI Act, NIS2 and GDPR.",
     audience:
       "European companies running AI agents in production — security, IT and compliance teams in the DACH region and Romania.",
     highlights: [

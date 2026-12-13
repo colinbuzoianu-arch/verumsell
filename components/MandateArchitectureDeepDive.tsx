@@ -1,43 +1,27 @@
 "use client";
 
 import { useState } from "react";
-import { ARCHITECTURE_COPY, type Lang } from "@/lib/custosArchitectureContent";
+import { ARCHITECTURE_COPY, type Lang } from "@/lib/mandateArchitectureContent";
 
 const INK = "#16181D";
 const IVORY = "#F4F1EA";
-const RUST = "var(--custos-rust, #B3401A)";
+const RUST = "var(--mandate-rust, #B3401A)";
 
 function LangToggle({ lang, onChange }: { lang: Lang; onChange: (l: Lang) => void }) {
-  const base: React.CSSProperties = {
-    fontFamily: "var(--font-mono)",
-    fontSize: 11,
-    letterSpacing: "0.1em",
-    padding: "5px 10px",
-    border: "1px solid #4A4D55",
-    cursor: "pointer",
-    background: "transparent",
-    color: IVORY,
-    opacity: 0.6,
-  };
-  const active: React.CSSProperties = { ...base, background: IVORY, color: INK, opacity: 1, borderColor: IVORY };
   return (
-    <div style={{ display: "flex", gap: 0 }}>
-      <button onClick={() => onChange("en")} style={lang === "en" ? active : base} aria-pressed={lang === "en"}>
-        EN
-      </button>
-      <button onClick={() => onChange("de")} style={{ ...(lang === "de" ? active : base), borderLeft: "none" }} aria-pressed={lang === "de"}>
-        DE
-      </button>
+    <div className="lang-switch lang-switch-dark" role="group" aria-label="Language">
+      <button type="button" onClick={() => onChange("en")} aria-pressed={lang === "en"}>EN</button>
+      <button type="button" onClick={() => onChange("de")} aria-pressed={lang === "de"}>DE</button>
     </div>
   );
 }
 
-export default function CustosArchitectureDeepDive() {
+export default function MandateArchitectureDeepDive() {
   const [lang, setLang] = useState<Lang>("en");
   const c = ARCHITECTURE_COPY[lang];
 
   return (
-    <div style={{ marginTop: 64, border: `1px solid ${INK}` }}>
+    <div style={{ marginTop: 64, border: `1px solid ${INK}`, borderRadius: 2, overflow: "hidden" }}>
       <div
         style={{
           background: INK,
@@ -61,12 +45,12 @@ export default function CustosArchitectureDeepDive() {
       </div>
 
       <div style={{ padding: "28px 24px 8px", maxWidth: 760 }}>
-        <p className="display" style={{ fontSize: "clamp(18px, 2.2vw, 24px)", fontStyle: "italic", fontWeight: 300, lineHeight: 1.3, color: INK }}>
+        <p style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(19px, 2vw, 23px)", lineHeight: 1.45, color: INK }}>
           {c.quote}
         </p>
       </div>
 
-      <div className="custos-deepdive-toc" style={{ display: "flex", flexWrap: "wrap", gap: 8, padding: "12px 24px 20px" }}>
+      <div className="mandate-deepdive-toc" style={{ display: "flex", flexWrap: "wrap", gap: 8, padding: "12px 24px 20px" }}>
         {c.sections.map((s, i) => (
           <a
             key={s.id}
@@ -98,14 +82,14 @@ export default function CustosArchitectureDeepDive() {
         </a>
       </div>
 
-      <div className="custos-deepdive-scroll" style={{ maxHeight: 640, overflowY: "auto", borderTop: "1px solid var(--line-soft)", background: "var(--paper-warm)" }}>
+      <div className="mandate-deepdive-scroll" style={{ maxHeight: 640, overflowY: "auto", borderTop: "1px solid var(--line-soft)", background: "var(--paper-warm)" }}>
         <div style={{ padding: "8px 24px 40px" }}>
           {c.sections.map((s, i) => (
             <section key={s.id} id={s.id} style={{ scrollMarginTop: 16, padding: "32px 0", borderBottom: "1px solid var(--line-soft)" }}>
               <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.14em", color: RUST, marginBottom: 10 }}>
                 {String(i + 1).padStart(2, "0")}
               </div>
-              <h4 className="display" style={{ fontSize: "clamp(20px, 2.4vw, 28px)", fontWeight: 400, lineHeight: 1.15, marginBottom: 16, color: INK }}>
+              <h4 className="display" style={{ fontSize: "clamp(20px, 2.4vw, 28px)", fontWeight: 600, letterSpacing: "-0.02em", lineHeight: 1.15, marginBottom: 16, color: INK }}>
                 {s.title}
               </h4>
               {s.blocks.map((b, j) =>
@@ -131,7 +115,7 @@ export default function CustosArchitectureDeepDive() {
             <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.14em", color: RUST, marginBottom: 10 }}>
               {c.stackIndexLabel}
             </div>
-            <h4 className="display" style={{ fontSize: "clamp(20px, 2.4vw, 28px)", fontWeight: 400, lineHeight: 1.15, marginBottom: 16, color: INK }}>
+            <h4 className="display" style={{ fontSize: "clamp(20px, 2.4vw, 28px)", fontWeight: 600, letterSpacing: "-0.02em", lineHeight: 1.15, marginBottom: 16, color: INK }}>
               {c.stackHeading}
             </h4>
             <div style={{ overflowX: "auto" }}>
@@ -180,7 +164,7 @@ export default function CustosArchitectureDeepDive() {
             <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.14em", color: RUST, marginBottom: 10 }}>
               {c.statusIndexLabel}
             </div>
-            <h4 className="display" style={{ fontSize: "clamp(20px, 2.4vw, 28px)", fontWeight: 400, lineHeight: 1.15, marginBottom: 16, color: INK }}>
+            <h4 className="display" style={{ fontSize: "clamp(20px, 2.4vw, 28px)", fontWeight: 600, letterSpacing: "-0.02em", lineHeight: 1.15, marginBottom: 16, color: INK }}>
               {c.statusHeading}
             </h4>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 32 }}>

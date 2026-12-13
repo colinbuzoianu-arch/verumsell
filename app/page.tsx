@@ -54,21 +54,20 @@ const FLAGSHIPS: Flagship[] = [
     href: "/work/statura-labs-dynamics",
   },
   {
-    slug: "custos",
-    name: "Custos",
+    slug: "mandate",
+    name: "Mandate",
     forWhom: "Teams running AI agents",
     headline: "Control over what AI agents are allowed to do.",
     summary:
-      "Custos sits between a company's AI agents and the tools they use. Every call is identified, checked against policy and logged — then allowed, blocked or held for a person to approve.",
+      "Mandate sits between a company's AI agents and the tools they use. Every call is identified, checked against policy and logged — then allowed, blocked or held for a person to approve.",
     points: [
       "Default-deny policies, versioned and checked before they go live",
       "Risky actions wait for a named person to approve them",
       "Audit log that proves it was not edited",
     ],
     status: { kind: "dev", label: "In development" },
-    accent: "var(--custos-rust)",
-    logo: "/brand/custos-mark.svg",
-    href: "/work/custos",
+    accent: "var(--mandate-rust)",
+    href: "/work/mandate",
   },
 ];
 
