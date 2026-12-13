@@ -30,205 +30,105 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
   };
 }
 
+const STATUS: Record<string, { kind: "live" | "pilot" | "dev"; label: string }> = {
+  live: { kind: "live", label: "Live" },
+  beta: { kind: "pilot", label: "Beta" },
+  "in-development": { kind: "dev", label: "In development" },
+};
+
 export default function ProductPage({ params }: { params: { slug: string } }) {
   const p = bySlug(params.slug);
   if (!p) notFound();
 
-  const others = PRODUCTS.filter((x) => x.slug !== p.slug && !x.external).slice(0, 3);
+  const status =
+    p.slug === "statura-labs-dynamics" ? { kind: "pilot" as const, label: "With pilot partners" } : STATUS[p.status];
+  const others = PRODUCTS.filter((x) => x.slug !== p.slug && !x.external && x.category === p.category)
+    .concat(PRODUCTS.filter((x) => x.slug !== p.slug && !x.external && x.category !== p.category))
+    .slice(0, 3);
+  const showLogo = p.logo && !p.logo.endsWith("wls-mark.png");
 
   return (
-    <>
-      {/* coloured hero */}
-      <section
-        style={{
-          background: p.background,
-          color: p.accentInk,
-          padding: "160px 32px 100px",
-          minHeight: "70vh",
-          display: "flex",
-          alignItems: "center",
-        }}
-      >
-        <div style={{ maxWidth: 1440, margin: "0 auto", width: "100%" }}>
-          <Link
-            href="/work"
-            style={{
-              fontFamily: "var(--font-mono)",
-              fontSize: 12,
-              letterSpacing: "0.12em",
-              textTransform: "uppercase",
-              opacity: 0.7,
-              marginBottom: 48,
-              display: "inline-block",
-            }}
-          >
-            ← All work
-          </Link>
-
-          <div style={{ display: "flex", gap: 16, marginBottom: 32, flexWrap: "wrap", alignItems: "center" }}>
-            <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", opacity: 0.7 }}>
-              {p.category}
-            </span>
-            <StatusPill status={p.status} ink={p.accentInk} />
-            {p.subBrand && (
-              <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", opacity: 0.7 }}>
-                ↳ Part of {p.subBrand}
-              </span>
-            )}
-          </div>
-
-          <h1 className="display" style={{ fontSize: "clamp(48px, 11vw, 200px)", fontWeight: 400, lineHeight: 0.9, marginBottom: 32 }}>
-            {p.name}
-          </h1>
-          <p className="display" style={{ fontSize: "clamp(20px, 3vw, 40px)", fontWeight: 300, fontStyle: "italic", maxWidth: 900, opacity: 0.85, lineHeight: 1.2 }}>
-            {p.tagline}
-          </p>
+    <div style={{ ["--accent" as string]: p.accent }}>
+      <div className="p-hero-band" aria-hidden />
+      <section className="wrap p-hero">
+        <Link href="/work" className="p-back">All products</Link>
+        <div className="p-meta">
+          <span>{p.category}</span>
+          <span className="status" data-s={status.kind}>{status.label}</span>
+          {p.subBrand && <span>Part of {p.subBrand}</span>}
         </div>
+        <div className="p-title-row">
+          <h1 className="p-title">{p.name}</h1>
+          {showLogo && <img className="p-logo" src={p.logo} alt="" aria-hidden />}
+        </div>
+        <p className="p-tagline">{p.tagline}</p>
       </section>
 
-      {/* description */}
-      <section style={{ padding: "100px 32px", maxWidth: 1440, margin: "0 auto" }}>
-        <div className="grid-detail">
-          <div>
-            <div className="eyebrow" style={{ marginBottom: 16 }}>01 / Overview</div>
-          </div>
-          <div style={{ fontSize: "clamp(18px, 2vw, 22px)", lineHeight: 1.55, color: "var(--ink-soft)" }}>
-            {p.description}
+      <section className="wrap p-section rule-top">
+        <div className="p-grid">
+          <h2>What it is</h2>
+          <div className="prose" style={{ fontSize: "clamp(19px, 1.7vw, 22px)", maxWidth: "62ch" }}>
+            <p>{p.description}</p>
           </div>
         </div>
       </section>
 
-      {/* expert layer */}
-      <section style={{ padding: "100px 32px", maxWidth: 1440, margin: "0 auto", borderTop: "1px solid var(--line-soft)" }}>
-        <div className="grid-detail">
-          <div>
-            <div className="eyebrow" style={{ marginBottom: 16 }}>02 / The expert layer</div>
-            <h3 className="display" style={{ fontSize: "clamp(24px, 3vw, 40px)", lineHeight: 1.05 }}>
-              What&apos;s behind the AI
-            </h3>
-          </div>
-          <div style={{ fontSize: 19, lineHeight: 1.65, color: "var(--ink-soft)" }}>
-            {p.expertLayer}
-          </div>
-        </div>
-      </section>
-
-      {/* highlights */}
-      <section style={{ padding: "100px 32px", maxWidth: 1440, margin: "0 auto", borderTop: "1px solid var(--line-soft)" }}>
-        <div className="grid-detail" style={{ marginBottom: 64 }}>
-          <div>
-            <div className="eyebrow" style={{ marginBottom: 16 }}>03 / Capabilities</div>
-            <h3 className="display" style={{ fontSize: "clamp(24px, 3vw, 40px)", lineHeight: 1.05 }}>
-              What it does
-            </h3>
-          </div>
-          <div>
-            <p style={{ fontSize: 17, color: "var(--ink-muted)", marginBottom: 8 }}>For:</p>
-            <p style={{ fontSize: 19, lineHeight: 1.6 }}>{p.audience}</p>
-          </div>
-        </div>
-
-        <div className="grid-highlights">
-          {p.highlights.map((h, i) => (
-            <div key={i} style={{ padding: "32px 28px", background: "var(--paper-warm)", borderTop: `2px solid ${p.accent}` }}>
-              <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.14em", color: "var(--ink-muted)", marginBottom: 12 }}>
-                {String(i + 1).padStart(2, "0")}
-              </div>
-              <p style={{ fontSize: 17, lineHeight: 1.5 }}>{h}</p>
+      {p.expertLayer !== "Coming soon." && (
+        <section className="wrap p-section rule-top">
+          <div className="p-grid">
+            <h2>How it is built</h2>
+            <div className="prose">
+              <p>{p.expertLayer}</p>
             </div>
-          ))}
+          </div>
+        </section>
+      )}
+
+      <section className="wrap p-section rule-top">
+        <div className="p-grid">
+          <h2>What it does</h2>
+          <div>
+            <p className="small" style={{ marginBottom: 8 }}>Made for</p>
+            <p className="p-audience">{p.audience}</p>
+            <ul className="p-cap">
+              {p.highlights.map((h) => (
+                <li key={h}>{h}</li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
-      {/* CTA */}
-      {p.status !== "in-development" && (
-        <section style={{ padding: "100px 32px", maxWidth: 1440, margin: "0 auto", borderTop: "1px solid var(--line-soft)", textAlign: "center" }}>
-          <h3 className="display" style={{ fontSize: "clamp(32px, 5vw, 64px)", marginBottom: 32 }}>
-            Try it.
-          </h3>
-          <a
-            href={p.url ?? "#"}
-            target="_blank"
-            rel="noreferrer"
-            style={{
-              display: "inline-block",
-              padding: "20px 40px",
-              background: "var(--ink)",
-              color: "var(--paper)",
-              fontFamily: "var(--font-mono)",
-              fontSize: 13,
-              letterSpacing: "0.14em",
-              textTransform: "uppercase",
-            }}
-          >
-            Open {p.name} →
-          </a>
-        </section>
-      )}
+      <section className="wrap cta">
+        <div className="cta-inner">
+          <h2 className="h-section">
+            {p.status === "in-development" ? `Hear when ${p.name} is ready.` : `See ${p.name} for yourself.`}
+          </h2>
+          <div className="hero-actions" style={{ marginTop: 0 }}>
+            {p.status !== "in-development" && p.url && (
+              <a className="btn" href={p.url} target="_blank" rel="noreferrer">
+                Visit {p.name.length > 14 ? "the website" : p.name}
+                <span className="bar" aria-hidden />
+              </a>
+            )}
+            <Link className={p.status === "in-development" ? "btn" : "btn btn-ghost"} href="/contact">
+              {p.status === "in-development" ? "Get in touch" : "Ask for a demo"}
+            </Link>
+          </div>
+        </div>
+      </section>
 
-      {p.status === "in-development" && (
-        <section style={{ padding: "100px 32px", maxWidth: 1440, margin: "0 auto", borderTop: "1px solid var(--line-soft)", textAlign: "center" }}>
-          <div className="eyebrow" style={{ marginBottom: 16 }}>In development</div>
-          <h3 className="display" style={{ fontSize: "clamp(32px, 5vw, 64px)", marginBottom: 24 }}>
-            Get notified when it ships.
-          </h3>
-          <Link
-            href="/contact"
-            style={{
-              display: "inline-block",
-              padding: "20px 40px",
-              border: "1px solid var(--ink)",
-              fontFamily: "var(--font-mono)",
-              fontSize: 13,
-              letterSpacing: "0.14em",
-              textTransform: "uppercase",
-            }}
-          >
-            Drop me a line →
-          </Link>
-        </section>
-      )}
-
-      {/* other work */}
-      <section style={{ padding: "100px 32px", maxWidth: 1440, margin: "0 auto", borderTop: "1px solid var(--line-soft)" }}>
-        <div className="eyebrow" style={{ marginBottom: 32 }}>More from the studio</div>
-        <div className="grid-3col">
+      <section className="wrap p-section rule-top">
+        <h2 className="h-section" style={{ fontSize: "clamp(24px, 2.6vw, 34px)", marginBottom: 32 }}>More products</h2>
+        <div className="p-more">
           {others.map((o) => (
-            <Link
-              key={o.slug}
-              href={`/work/${o.slug}`}
-              style={{
-                background: o.background,
-                color: o.accentInk,
-                padding: "36px 32px",
-                minHeight: 220,
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "space-between",
-              }}
-            >
-              <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", opacity: 0.7 }}>
-                {o.category}
-              </div>
-              <div>
-                <h4 className="display" style={{ fontSize: "clamp(24px, 3vw, 36px)", marginBottom: 8, lineHeight: 1 }}>
-                  {o.name}
-                </h4>
-                <p style={{ fontSize: 14, opacity: 0.85 }}>{o.tagline}</p>
-              </div>
+            <Link key={o.slug} href={`/work/${o.slug}`} style={{ ["--accent" as string]: o.accent }}>
+              <strong>{o.name}</strong>
+              <span>{o.tagline}</span>
             </Link>
           ))}
         </div>
       </section>
-    </>
-  );
-}
-
-function StatusPill({ status, ink }: { status: string; ink: string }) {
-  const labels: Record<string, string> = { live: "● Live", beta: "○ Beta", "in-development": "◌ In dev" };
-  return (
-    <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, letterSpacing: "0.16em", textTransform: "uppercase", padding: "6px 10px", border: `1px solid ${ink}`, opacity: 0.8 }}>
-      {labels[status] ?? status}
-    </span>
+    </div>
   );
 }

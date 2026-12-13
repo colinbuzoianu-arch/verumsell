@@ -2,237 +2,73 @@
 
 import { useState } from "react";
 
+const EMAIL = "colinbuzoianu@verumsell.com";
+
+const REASONS = [
+  {
+    title: "A demo or a pilot",
+    desc: "See Buzomed, GED or Statura Labs Dynamics with someone who knows the regulations behind them, or run a pilot at one of your sites.",
+  },
+  {
+    title: "A licence",
+    desc: "Subscriptions are agreed per company and invoiced against a contract. Say how many employees or sites you have and which product you are looking at.",
+  },
+  {
+    title: "Something built for you",
+    desc: "A few projects a year where a company has the expertise and needs it turned into software. Best when the problem sits close to compliance, safety or AI governance.",
+  },
+];
+
 export default function ContactPage() {
   const [copied, setCopied] = useState(false);
 
-  const copy = (text: string) => {
-    navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      /* clipboard unavailable: the mailto link still works */
+    }
   };
 
   return (
     <>
-      {/* ── HERO ── */}
-      <section
-        style={{
-          padding: "160px 32px 80px",
-          maxWidth: 1440,
-          margin: "0 auto",
-        }}
-      >
-        <div className="eyebrow" style={{ marginBottom: 32 }}>
-          <span className="bar" style={{ width: 32, marginRight: 12, height: 2 }} /> Get in touch
+      <section className="wrap page-head">
+        <div className="kicker">
+          <span className="bar" aria-hidden />
+          Contact
         </div>
-        <h1
-          className="display"
-          style={{
-            fontSize: "clamp(44px, 9vw, 144px)",
-            fontWeight: 300,
-            marginBottom: 40,
-          }}
-        >
-          Let&apos;s talk.
-        </h1>
-        <p
-          style={{
-            fontSize: "clamp(17px, 2vw, 22px)",
-            lineHeight: 1.6,
-            color: "var(--ink-soft)",
-            maxWidth: 720,
-          }}
-        >
-          Custom builds, sub-brand collaborations, B2B licensing, or a project that needs an expert
-          system behind the AI — drop a line.
+        <h1 className="page-title">Write to Colin.</h1>
+        <p className="lede">
+          Every message is read and answered by the founder. Romanian, German and English are all fine.
         </p>
+
+        <div className="contact-box">
+          <a className="cta-mail link" href={`mailto:${EMAIL}`}>
+            {EMAIL}
+          </a>
+          <button type="button" className="btn btn-ghost" onClick={copy} aria-live="polite">
+            {copied ? "Copied" : "Copy address"}
+          </button>
+        </div>
+        <p className="small" style={{ marginTop: 16 }}>Verumsell SRL, Timișoara, Romania</p>
       </section>
 
-      {/* ── CONTACT CARDS ── */}
-      <section
-        style={{
-          padding: "0 32px 80px",
-          maxWidth: 1440,
-          margin: "0 auto",
-        }}
-      >
-        <div className="grid-contact-cards">
-          <ContactCard
-            label="Email"
-            value="colinbuzoianu@verumsell.com"
-            onCopy={() => copy("colinbuzoianu@verumsell.com")}
-            large
-          />
-          <ContactCard
-            label="Location"
-            value="Timișoara, Romania"
-            subtitle="Remote-first · Operating in EU and US time zones"
-          />
+      <section className="wrap sec rule-top">
+        <div className="sec-grid">
+          <h2>What to write about</h2>
+          <ul className="def-list">
+            {REASONS.map((r) => (
+              <li key={r.title}>
+                <strong>{r.title}</strong>
+                <span>{r.desc}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
-
-      {/* ── WHAT WE TAKE ON ── */}
-      <section
-        style={{
-          padding: "100px 32px",
-          maxWidth: 1440,
-          margin: "0 auto",
-          borderTop: "1px solid var(--line-soft)",
-        }}
-      >
-        <div className="grid-contact-header">
-          <div>
-            <div className="eyebrow" style={{ marginBottom: 16 }}>What we take on</div>
-          </div>
-          <div style={{ fontSize: "clamp(16px, 1.8vw, 19px)", lineHeight: 1.65, color: "var(--ink-soft)" }}>
-            Verumsell is small by design. We work on a few projects a year — the ones where the
-            problem actually matches the studio&apos;s edge.
-          </div>
-        </div>
-
-        <div className="grid-services">
-          {SERVICES.map((s, i) => (
-            <div
-              key={s.title}
-              style={{
-                padding: "40px 32px",
-                background: "var(--paper-warm)",
-                borderTop: "2px solid var(--ink)",
-                minHeight: 220,
-              }}
-            >
-              <div
-                style={{
-                  fontFamily: "var(--font-mono)",
-                  fontSize: 11,
-                  letterSpacing: "0.14em",
-                  color: "var(--ink-muted)",
-                  textTransform: "uppercase",
-                  marginBottom: 16,
-                }}
-              >
-                {String(i + 1).padStart(2, "0")} / Service
-              </div>
-              <h4
-                className="display"
-                style={{ fontSize: "clamp(22px, 2.5vw, 28px)", marginBottom: 12, lineHeight: 1.05 }}
-              >
-                {s.title}
-              </h4>
-              <p style={{ fontSize: 14, lineHeight: 1.55, color: "var(--ink-soft)" }}>{s.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ── COPIED TOAST ── */}
-      {copied && (
-        <div
-          style={{
-            position: "fixed",
-            bottom: 32,
-            left: "50%",
-            transform: "translateX(-50%)",
-            background: "var(--ink)",
-            color: "var(--paper)",
-            padding: "12px 24px",
-            fontFamily: "var(--font-mono)",
-            fontSize: 12,
-            letterSpacing: "0.12em",
-            textTransform: "uppercase",
-            zIndex: 200,
-          }}
-        >
-          ✓ Copied to clipboard
-        </div>
-      )}
+      <div style={{ height: 64 }} />
     </>
-  );
-}
-
-const SERVICES = [
-  {
-    title: "Custom expert systems",
-    desc: "End-to-end builds: domain research, source curation, prompt engineering, frontend, deployment. For companies that have the expertise but not the build capacity.",
-  },
-  {
-    title: "Sub-brand collaboration",
-    desc: "Have a domain Verumsell could plausibly extend into? We occasionally absorb adjacent brands as new product lines.",
-  },
-  {
-    title: "B2B licensing",
-    desc: "Practitioner tiers and white-label arrangements for products like Vivo and Couple Analyzer.",
-  },
-];
-
-function ContactCard({
-  label,
-  value,
-  subtitle,
-  onCopy,
-  large,
-}: {
-  label: string;
-  value: string;
-  subtitle?: string;
-  onCopy?: () => void;
-  large?: boolean;
-}) {
-  return (
-    <div
-      onClick={onCopy}
-      style={{
-        background: large ? "var(--ink)" : "var(--paper-warm)",
-        color: large ? "var(--paper)" : "var(--ink)",
-        padding: "48px 40px",
-        minHeight: 240,
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
-        cursor: onCopy ? "pointer" : "default",
-        position: "relative",
-      }}
-    >
-      <div
-        style={{
-          fontFamily: "var(--font-mono)",
-          fontSize: 11,
-          letterSpacing: "0.16em",
-          textTransform: "uppercase",
-          opacity: 0.7,
-        }}
-      >
-        {label}
-      </div>
-      <div>
-        <div
-          className="display"
-          style={{
-            fontSize: large ? "clamp(24px, 4vw, 56px)" : "clamp(22px, 3vw, 40px)",
-            lineHeight: 1.05,
-            marginBottom: subtitle ? 12 : 0,
-            wordBreak: "break-word",
-          }}
-        >
-          {value}
-        </div>
-        {subtitle && (
-          <p style={{ fontSize: 14, opacity: 0.7, marginTop: 8 }}>{subtitle}</p>
-        )}
-        {onCopy && (
-          <div
-            style={{
-              fontFamily: "var(--font-mono)",
-              fontSize: 11,
-              letterSpacing: "0.14em",
-              textTransform: "uppercase",
-              opacity: 0.6,
-              marginTop: 16,
-            }}
-          >
-            Click to copy →
-          </div>
-        )}
-      </div>
-    </div>
   );
 }

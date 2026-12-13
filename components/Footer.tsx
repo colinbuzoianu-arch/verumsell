@@ -3,117 +3,60 @@ import CookieSettingsButton from "./CookieSettingsButton";
 
 export default function Footer() {
   return (
-    <footer
-      style={{
-        position: "relative",
-        zIndex: 2,
-        background: "var(--ink)",
-        color: "var(--paper)",
-        marginTop: 120,
-      }}
-    >
-      <div className="footer-inner" style={{ maxWidth: 1440, margin: "0 auto", padding: "80px 32px 40px" }}>
-        <div
-          className="footer-grid"
-          style={{
-            paddingBottom: 64,
-            borderBottom: "1px solid #2A2A2A",
-          }}
-        >
+    <footer className="site-footer">
+      <div className="wrap footer-inner">
+        <div className="footer-top">
           <div>
             <img
-              src="/brand/verumsell-flat.png"
+              src="/brand/verumsell-logo-white.png"
               alt="Verumsell"
-              style={{
-                height: 28,
-                width: "auto",
-                display: "block",
-                marginBottom: 20,
-                filter: "invert(1)",
-              }}
+              style={{ height: 24, width: "auto", display: "block" }}
             />
-            <p style={{ color: "#9C968B", fontSize: 14, lineHeight: 1.7, maxWidth: 320 }}>
-              An independent product studio building expert-driven AI applications. Founded in
-              Timișoara, Romania.
+            <p>
+              Software for the regulated parts of running a company — built in Timișoara for Romania and the
+              DACH region.
             </p>
           </div>
 
-          <FooterCol title="Studio">
-            <Link href="/work">Work</Link>
-            <Link href="/about">About</Link>
-            <Link href="/journal">Journal</Link>
-            <Link href="/contact">Contact</Link>
-          </FooterCol>
+          <div className="footer-col">
+            <h4>Products</h4>
+            <ul>
+              <li><Link href="/work/buzomed">Buzomed</Link></li>
+              <li><Link href="/work/ged">GED</Link></li>
+              <li><Link href="/work/statura-labs-dynamics">Statura Labs Dynamics</Link></li>
+              <li><Link href="/work/custos">Custos</Link></li>
+              <li><a href="https://worldlegalservice.com" target="_blank" rel="noreferrer">WLS</a></li>
+              <li><Link href="/work/vivo">Vivo</Link></li>
+            </ul>
+          </div>
 
-          <FooterCol title="Live products">
-            <a href="https://www.buzomed.com" target="_blank" rel="noreferrer">Buzomed</a>
-            <a href="https://worldlegalservice.com" target="_blank" rel="noreferrer">WLS — World Legal Services</a>
-            <a href="https://staturalabs.com" target="_blank" rel="noreferrer">Statura Labs Dynamics</a>
-            <a href="https://getexpirationdate.com" target="_blank" rel="noreferrer">GED — Get Expiration Date</a>
-            <a href="https://vivo.verumsell.com" target="_blank" rel="noreferrer">Vivo</a>
-          </FooterCol>
+          <div className="footer-col">
+            <h4>Studio</h4>
+            <ul>
+              <li><Link href="/work">All products</Link></li>
+              <li><Link href="/about">About</Link></li>
+              <li><Link href="/journal">Journal</Link></li>
+              <li><Link href="/contact">Contact</Link></li>
+              <li><a href="mailto:colinbuzoianu@verumsell.com">colinbuzoianu@verumsell.com</a></li>
+            </ul>
+          </div>
 
-          <FooterCol title="Sub-brands">
-            <Link href="/work/buzomed">Buzomed</Link>
-            <a href="mailto:colinbuzoianu@verumsell.com" style={{ marginTop: 16, display: "block", color: "#9C968B", fontSize: 13 }}>
-              colinbuzoianu@verumsell.com
-            </a>
-          </FooterCol>
-
-          <FooterCol title="Legal">
-            <Link href="/privacy">Privacy Policy</Link>
-            <Link href="/cookies">Cookie Policy</Link>
-            <Link href="/terms">Terms of Use</Link>
-            <CookieSettingsButton />
-          </FooterCol>
+          <div className="footer-col">
+            <h4>Legal</h4>
+            <ul>
+              <li><Link href="/privacy">Privacy policy</Link></li>
+              <li><Link href="/cookies">Cookie policy</Link></li>
+              <li><Link href="/terms">Terms of use</Link></li>
+              <li><CookieSettingsButton /></li>
+            </ul>
+          </div>
         </div>
 
-        <div
-          className="footer-bottom"
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            paddingTop: 32,
-            fontFamily: "var(--font-mono)",
-            fontSize: 11,
-            letterSpacing: "0.1em",
-            color: "#6B6660",
-            textTransform: "uppercase",
-            flexWrap: "wrap",
-            gap: 16,
-          }}
-        >
-          <span>© {new Date().getFullYear()} Verumsell SRL — All rights reserved</span>
-          <span>Built in Timișoara · Deployed on Vercel</span>
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} Verumsell SRL, Timișoara, Romania</span>
+          <span>CUI 51132090</span>
         </div>
       </div>
     </footer>
-  );
-}
-
-function FooterCol({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <div>
-      <div
-        style={{
-          fontFamily: "var(--font-mono)",
-          fontSize: 11,
-          letterSpacing: "0.18em",
-          textTransform: "uppercase",
-          color: "#6B6660",
-          marginBottom: 18,
-        }}
-      >
-        {title}
-      </div>
-      <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: 10 }}>
-        {Array.isArray(children) ? (
-          children.map((child, i) => <li key={i}>{child}</li>)
-        ) : (
-          <li>{children}</li>
-        )}
-      </ul>
-    </div>
   );
 }

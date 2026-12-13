@@ -1,179 +1,86 @@
 import Link from "next/link";
-import { CATEGORIES, byCategory } from "../../lib/products";
+import { CATEGORIES, byCategory, type Product } from "../../lib/products";
 
 export const metadata = {
-  title: "Work — Verumsell",
-  description: "The full portfolio of expert-driven AI products from Verumsell studio.",
+  title: "Products — Verumsell",
+  description:
+    "Every Verumsell product: occupational medicine, workplace safety and compliance software, AI governance, and the studio's other work.",
 };
+
+const DOMAIN_NOTES: Record<string, string> = {
+  "Occupational Health": "Medicine, safety and compliance at work",
+  "AI Governance": "Rules and controls for AI",
+  Education: "Exam preparation",
+  "Health & Wellness": "Consultation tools",
+  "Sales & Training": "Practice for professionals",
+};
+
+function statusOf(p: Product): { kind: "live" | "pilot" | "dev"; label: string } {
+  if (p.slug === "statura-labs-dynamics") return { kind: "pilot", label: "Pilot partners" };
+  if (p.status === "live") return { kind: "live", label: "Live" };
+  if (p.status === "beta") return { kind: "pilot", label: "Beta" };
+  return { kind: "dev", label: "In development" };
+}
 
 export default function WorkPage() {
   return (
     <>
-      {/* hero */}
-      <section
-        style={{
-          padding: "160px 32px 80px",
-          maxWidth: 1440,
-          margin: "0 auto",
-        }}
-      >
-        <div className="eyebrow fade-up d1" style={{ marginBottom: 32 }}>
-          <span className="bar" style={{ width: 32, marginRight: 12, height: 2 }} /> Studio archive
+      <section className="wrap page-head">
+        <div className="kicker">
+          <span className="bar" aria-hidden />
+          Products
         </div>
-        <h1
-          className="display fade-up d2"
-          style={{ fontSize: "clamp(44px, 9vw, 144px)", fontWeight: 300, marginBottom: 40 }}
-        >
-          The work,
-          <br />
-          <em style={{ fontStyle: "italic", fontWeight: 500, fontVariationSettings: "'opsz' 144, 'wght' 500" }}>
-            organised.
-          </em>
-        </h1>
-        <p
-          className="fade-up d3"
-          style={{ fontSize: 19, lineHeight: 1.65, color: "var(--ink-soft)", maxWidth: 720 }}
-        >
-          Every product Verumsell has shipped or is shipping. Grouped by domain rather than
-          chronology — that way, what we do becomes clearer than when we did it.
+        <h1 className="page-title">Everything the studio has built.</h1>
+        <p className="lede">
+          Grouped by the field each product serves. Compliance and safety software comes first; it is where
+          most of the work goes.
         </p>
       </section>
 
-      {/* category sections */}
-      {CATEGORIES.map((cat, i) => {
+      {CATEGORIES.map((cat) => {
         const items = byCategory(cat);
         if (items.length === 0) return null;
         return (
-          <section
-            key={cat}
-            style={{
-              padding: "80px 32px",
-              maxWidth: 1440,
-              margin: "0 auto",
-              borderTop: "1px solid var(--line-soft)",
-            }}
-          >
-            <div className="grid-work-cat">
-              <div style={{ position: "sticky", top: 100 }}>
-                <div className="eyebrow" style={{ marginBottom: 16, color: "var(--ink-muted)" }}>
-                  {String(i + 1).padStart(2, "0")} / Domain
-                </div>
-                <h2
-                  className="display"
-                  style={{ fontSize: "clamp(28px, 4vw, 56px)", lineHeight: 1, marginBottom: 16 }}
-                >
-                  {cat}
-                </h2>
-                <div
-                  style={{
-                    fontFamily: "var(--font-mono)",
-                    fontSize: 12,
-                    letterSpacing: "0.12em",
-                    color: "var(--ink-muted)",
-                    textTransform: "uppercase",
-                  }}
-                >
-                  {items.length} {items.length === 1 ? "product" : "products"}
-                </div>
-              </div>
-
-              <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+          <section key={cat} className="wrap domain">
+            <div className="domain-grid">
+              <h2>
+                {cat}
+                <small>{DOMAIN_NOTES[cat]}</small>
+              </h2>
+              <ul className="prod-list">
                 {items.map((p) => {
                   const external = Boolean(p.external && p.url);
-                  const rowStyle: React.CSSProperties = {
-                    background: p.background,
-                    color: p.accentInk,
-                    padding: "40px 40px",
-                    display: "grid",
-                    gridTemplateColumns: "1fr auto",
-                    gap: 32,
-                    alignItems: "center",
-                    transition: "transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1)",
-                  };
-                  const row = (
+                  const s = statusOf(p);
+                  const inner = (
                     <>
-                    <div>
-                      <div
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          gap: 16,
-                          marginBottom: 12,
-                          flexWrap: "wrap",
-                        }}
-                      >
-                        <h3
-                          className="display"
-                          style={{ fontSize: "clamp(28px, 3.5vw, 48px)", lineHeight: 1 }}
-                        >
-                          {p.name}
-                        </h3>
-                        {p.slug !== "custos" && <StatusPill status={p.status} ink={p.accentInk} />}
-                        {p.subBrand && (
-                          <span
-                            style={{
-                              fontFamily: "var(--font-mono)",
-                              fontSize: 10,
-                              letterSpacing: "0.14em",
-                              textTransform: "uppercase",
-                              opacity: 0.7,
-                            }}
-                          >
-                            ↳ {p.subBrand}
-                          </span>
-                        )}
+                      <i aria-hidden />
+                      <div>
+                        <h3>{p.name}</h3>
+                        <p>{p.tagline}</p>
                       </div>
-                      <p style={{ fontSize: 16, lineHeight: 1.55, opacity: 0.85, maxWidth: 580 }}>
-                        {p.tagline}
-                      </p>
-                    </div>
-                    <div
-                      style={{
-                        fontFamily: "var(--font-mono)",
-                        fontSize: 11,
-                        letterSpacing: "0.14em",
-                        textTransform: "uppercase",
-                        whiteSpace: "nowrap",
-                      }}
-                    >
-                      {external ? "Visit →" : "View →"}
-                    </div>
+                      <span className="status" data-s={s.kind}>{s.label}</span>
                     </>
                   );
-                  return external ? (
-                    <a key={p.slug} href={p.url} target="_blank" rel="noreferrer" style={rowStyle}>
-                      {row}
-                    </a>
-                  ) : (
-                    <Link key={p.slug} href={`/work/${p.slug}`} style={rowStyle}>
-                      {row}
-                    </Link>
+                  return (
+                    <li key={p.slug}>
+                      {external ? (
+                        <a className="prod-row" href={p.url} target="_blank" rel="noreferrer" style={{ ["--accent" as string]: p.accent }}>
+                          {inner}
+                        </a>
+                      ) : (
+                        <Link className="prod-row" href={`/work/${p.slug}`} style={{ ["--accent" as string]: p.accent }}>
+                          {inner}
+                        </Link>
+                      )}
+                    </li>
                   );
                 })}
-              </div>
+              </ul>
             </div>
           </section>
         );
       })}
+      <div style={{ height: 64 }} />
     </>
-  );
-}
-
-function StatusPill({ status, ink }: { status: string; ink: string }) {
-  const labels: Record<string, string> = { live: "● Live", beta: "○ Beta", "in-development": "◌ In dev" };
-  return (
-    <span
-      style={{
-        fontFamily: "var(--font-mono)",
-        fontSize: 10,
-        letterSpacing: "0.16em",
-        textTransform: "uppercase",
-        padding: "6px 10px",
-        border: `1px solid ${ink}`,
-        opacity: 0.8,
-      }}
-    >
-      {labels[status] ?? status}
-    </span>
   );
 }

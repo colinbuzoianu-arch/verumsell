@@ -35,174 +35,45 @@ const POSTS = [
 export default function JournalPage() {
   return (
     <>
-      {/* ── HERO ── */}
-      <section
-        style={{
-          padding: "160px 32px 80px",
-          maxWidth: 1440,
-          margin: "0 auto",
-        }}
-      >
-        <div className="eyebrow" style={{ marginBottom: 32 }}>
-          <span className="bar" style={{ width: 32, marginRight: 12, height: 2 }} />
-          Studio journal
+      <section className="wrap page-head">
+        <div className="kicker">
+          <span className="bar" aria-hidden />
+          Journal
         </div>
-        <h1
-          className="display"
-          style={{
-            fontSize: "clamp(44px, 9vw, 144px)",
-            fontWeight: 300,
-            marginBottom: 40,
-          }}
-        >
-          Notes from
-          <br />
-          <em
-            style={{
-              fontStyle: "italic",
-              fontWeight: 500,
-              fontVariationSettings: "'opsz' 144, 'wght' 500",
-            }}
-          >
-            the workbench.
-          </em>
-        </h1>
-        <p
-          style={{
-            fontSize: "clamp(16px, 1.8vw, 19px)",
-            lineHeight: 1.65,
-            color: "var(--ink-soft)",
-            maxWidth: 720,
-          }}
-        >
-          Build notes, product thinking, and the occasional rant about why most AI products
-          don&apos;t actually work. New entries land when there&apos;s something worth saying.
+        <h1 className="page-title">Notes from the workbench.</h1>
+        <p className="lede">
+          Build notes and product thinking from the studio. New entries appear when there is something worth
+          saying.
         </p>
       </section>
 
-      {/* ── POST LIST ── */}
-      <section
-        style={{
-          padding: "80px 32px",
-          maxWidth: 1440,
-          margin: "0 auto",
-        }}
-      >
-        <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
-          {POSTS.map((p, i) => (
-            <article
-              key={p.slug}
-              className="grid-journal-row"
-              style={{
-                padding: "48px 0",
-                borderTop: "1px solid var(--line-soft)",
-                borderBottom: i === POSTS.length - 1 ? "1px solid var(--line-soft)" : "none",
-              }}
-            >
-              {/* category label */}
-              <div
-                style={{
-                  fontFamily: "var(--font-mono)",
-                  fontSize: 11,
-                  letterSpacing: "0.14em",
-                  color: "var(--ink-muted)",
-                  textTransform: "uppercase",
-                  paddingTop: 6,
-                }}
-              >
-                {p.category}
-              </div>
-
-              {/* title + excerpt — now the wide centre column */}
+      <section className="wrap sec rule-top">
+        <ul className="def-list" style={{ borderTop: 0 }}>
+          {POSTS.map((p) => (
+            <li key={p.slug} className="journal-li">
+              <span className="small" style={{ fontFamily: "var(--font-sans)" }}>{p.category}</span>
               <div>
-                <h2
-                  className="display"
-                  style={{
-                    fontSize: "clamp(28px, 3.5vw, 48px)",
-                    lineHeight: 1.05,
-                    marginBottom: 16,
-                  }}
-                >
+                <h2 style={{ fontSize: "clamp(22px, 2.4vw, 32px)", fontWeight: 600, letterSpacing: "-0.02em", lineHeight: 1.1, marginBottom: 10 }}>
                   {p.title}
                 </h2>
-                <p
-                  style={{
-                    fontSize: "clamp(15px, 1.6vw, 17px)",
-                    lineHeight: 1.65,
-                    color: "var(--ink-soft)",
-                  }}
-                >
-                  {p.excerpt}
-                </p>
+                <p className="prose" style={{ fontSize: 17 }}>{p.excerpt}</p>
               </div>
-
-              {/* date — right-aligned on desktop, left on mobile */}
-              <div
-                className="journal-date"
-                style={{
-                  fontFamily: "var(--font-mono)",
-                  fontSize: 11,
-                  letterSpacing: "0.14em",
-                  color: "var(--ink-muted)",
-                  textTransform: "uppercase",
-                  textAlign: "right",
-                  paddingTop: 6,
-                }}
-              >
-                {p.date}
-              </div>
-            </article>
+              <span className="status" data-s="dev">{p.date}</span>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
-      {/* ── SUBSCRIBE / CTA ── */}
-      <section
-        style={{
-          padding: "100px 32px",
-          maxWidth: 1440,
-          margin: "0 auto",
-          borderTop: "1px solid var(--line-soft)",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          flexWrap: "wrap",
-          gap: 32,
-        }}
-      >
-        <div>
-          <div className="eyebrow" style={{ marginBottom: 16 }}>Stay in the loop</div>
-          <h3
-            className="display"
-            style={{ fontSize: "clamp(28px, 4vw, 56px)", lineHeight: 1.05 }}
-          >
-            Worth following,
-            <em
-              style={{
-                fontStyle: "italic",
-                fontWeight: 500,
-                fontVariationSettings: "'opsz' 144, 'wght' 500",
-              }}
-            >
-              {" "}if you build things.
-            </em>
-          </h3>
+      <section className="wrap cta">
+        <div className="cta-inner">
+          <h2 className="h-section">Want to hear when the first one is out?</h2>
+          <div>
+            <Link className="btn" href="/contact">
+              Get in touch
+              <span className="bar" aria-hidden />
+            </Link>
+          </div>
         </div>
-        <Link
-          href="/contact"
-          style={{
-            display: "inline-block",
-            padding: "18px 32px",
-            border: "1px solid var(--ink)",
-            fontFamily: "var(--font-mono)",
-            fontSize: 12,
-            letterSpacing: "0.12em",
-            textTransform: "uppercase",
-            whiteSpace: "nowrap",
-          }}
-        >
-          Get in touch →
-        </Link>
       </section>
     </>
   );

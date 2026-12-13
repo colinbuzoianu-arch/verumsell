@@ -7,7 +7,7 @@ import { useState, useEffect } from "react";
 
 const T = {
   ro: {
-    backLink: "← Toate proiectele",
+    backLink: "Toate proiectele",
     category: "Medicină Muncii",
     partOf: "↳ Parte din Verumsell",
     tagline: "Medicina muncii, modernizată.",
@@ -121,13 +121,13 @@ const T = {
     ctaEyebrow: "Începe",
     ctaHeading: "Solicită acces.",
     ctaSubheading: "Solicită o demonstrație.",
-    ctaButton: "Deschide Buzomed →",
-    ctaContact: "Solicită acces →",
-    ctaBack: "← Toate proiectele",
+    ctaButton: "Deschide Buzomed",
+    ctaContact: "Solicită acces",
+    ctaBack: "Toate proiectele",
   },
 
   en: {
-    backLink: "← All work",
+    backLink: "All work",
     category: "Occupational Health",
     partOf: "↳ Part of Verumsell",
     tagline: "Occupational medicine, modernised.",
@@ -241,9 +241,9 @@ const T = {
     ctaEyebrow: "Get started",
     ctaHeading: "Request access.",
     ctaSubheading: "Book a demo.",
-    ctaButton: "Open Buzomed →",
-    ctaContact: "Request access →",
-    ctaBack: "← All work",
+    ctaButton: "Open Buzomed",
+    ctaContact: "Request access",
+    ctaBack: "All work",
   },
 } as const;
 
@@ -270,26 +270,6 @@ export default function BuzomedContent() {
   };
 
   const t = T[lang];
-
-  const btnBase: React.CSSProperties = {
-    fontFamily: "var(--font-mono)",
-    fontSize: 11,
-    letterSpacing: "0.14em",
-    textTransform: "uppercase",
-    padding: "6px 12px",
-    border: "1px solid #0A1F3A",
-    cursor: "pointer",
-    background: "transparent",
-    color: "#0A1F3A",
-    opacity: 0.6,
-    transition: "opacity 0.2s, background 0.2s",
-  };
-  const btnActive: React.CSSProperties = {
-    ...btnBase,
-    background: "#0A1F3A",
-    color: "#DCEAF5",
-    opacity: 1,
-  };
 
   // Contextual intro sentence with an in-content link to the product site.
   const intro =
@@ -321,275 +301,98 @@ export default function BuzomedContent() {
       </>
     );
 
+  const label = (e: string) => e.replace(/^\d+\s*\/\s*/, "");
+
+  const sections: { eyebrow: string; heading: string; body: string[] }[] = [
+    { eyebrow: t.s02_eyebrow, heading: t.s02_heading, body: [t.s02_body1, t.s02_body2] },
+    { eyebrow: t.s03_eyebrow, heading: t.s03_heading, body: [t.s03_body1, t.s03_body2, t.s03_body3] },
+    { eyebrow: t.s04_eyebrow, heading: t.s04_heading, body: [t.s04_body1, t.s04_body2, t.s04_body3] },
+    { eyebrow: t.s05_eyebrow, heading: t.s05_heading, body: [t.s05_body1, t.s05_body2] },
+    { eyebrow: t.s06_eyebrow, heading: t.s06_heading, body: [t.s06_body1, t.s06_body2] },
+    { eyebrow: t.s07_eyebrow, heading: t.s07_heading, body: [t.s07_body1, t.s07_body2] },
+    { eyebrow: t.s08_eyebrow, heading: t.s08_heading, body: [t.s08_body1, t.s08_body2] },
+    { eyebrow: t.s11_eyebrow, heading: t.s11_heading, body: [t.s11_body1, t.s11_body2] },
+    { eyebrow: t.s09_eyebrow, heading: t.s09_heading, body: [t.s09_body1, t.s09_body2, t.s09_body3] },
+    { eyebrow: t.s10_eyebrow, heading: t.s10_heading, body: [t.s10_body1, t.s10_body2, t.s10_body3] },
+  ];
+
   return (
-    <div lang={lang}>
-      {/* ── HERO ── */}
-      <section
-        style={{
-          background: "linear-gradient(135deg, #DCEAF5 0%, #B8D8DA 100%)",
-          color: "#0A1F3A",
-          padding: "160px 32px 100px",
-          minHeight: "70vh",
-          display: "flex",
-          alignItems: "center",
-        }}
-      >
-        <div style={{ maxWidth: 1440, margin: "0 auto", width: "100%" }}>
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              marginBottom: 48,
-              flexWrap: "wrap",
-              gap: 16,
-            }}
-          >
-            <Link
-              href="/work"
-              style={{
-                fontFamily: "var(--font-mono)",
-                fontSize: 12,
-                letterSpacing: "0.12em",
-                textTransform: "uppercase",
-                opacity: 0.7,
-                color: "#0A1F3A",
-              }}
-            >
-              {t.backLink}
-            </Link>
+    <div lang={lang} style={{ ["--accent" as string]: "var(--buzomed)" }}>
+      <div className="p-hero-band" aria-hidden />
+      <section className="wrap p-hero">
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, flexWrap: "wrap", marginBottom: 40 }}>
+          <Link href="/work" className="p-back" style={{ marginBottom: 0 }}>{t.backLink}</Link>
+          <div className="lang-switch" role="group" aria-label="Language">
+            <button type="button" onClick={() => switchLang("ro")} aria-pressed={lang === "ro"}>RO</button>
+            <button type="button" onClick={() => switchLang("en")} aria-pressed={lang === "en"}>EN</button>
+          </div>
+        </div>
+        <div className="p-meta">
+          <span>{t.category}</span>
+          <span className="status" data-s="live">Live</span>
+        </div>
+        <div className="p-title-row">
+          <h1 className="p-title">Buzomed</h1>
+          <img className="p-logo" src="/brand/buzomed-mark.png" alt="" aria-hidden />
+        </div>
+        <p className="p-tagline">{t.tagline}</p>
+      </section>
 
-            <div style={{ display: "flex", gap: 0 }}>
-              <button
-                onClick={() => switchLang("ro")}
-                style={lang === "ro" ? btnActive : btnBase}
-                aria-pressed={lang === "ro"}
-              >
-                RO
-              </button>
-              <button
-                onClick={() => switchLang("en")}
-                style={{ ...(lang === "en" ? btnActive : btnBase), borderLeft: "none" }}
-                aria-pressed={lang === "en"}
-              >
-                EN
-              </button>
+      <section className="wrap p-section rule-top">
+        <div className="p-grid">
+          <h2>{label(t.s01_eyebrow)}</h2>
+          <div className="prose" style={{ maxWidth: "68ch" }}>
+            <p style={{ fontSize: "clamp(20px, 1.9vw, 24px)", color: "var(--ink)" }}>{intro}</p>
+            <p>{t.s01_body1}</p>
+            <p>{t.s01_body2}</p>
+          </div>
+        </div>
+      </section>
+
+      {sections.map((sec) => (
+        <section key={sec.eyebrow} className="wrap p-section rule-top">
+          <div className="p-grid">
+            <div>
+              <p className="small" style={{ marginBottom: 10 }}>{label(sec.eyebrow)}</p>
+              <h2>{sec.heading}</h2>
+            </div>
+            <div className="prose">
+              {sec.body.map((b) => (
+                <p key={b.slice(0, 32)}>{b}</p>
+              ))}
             </div>
           </div>
+        </section>
+      ))}
 
-          <div style={{ display: "flex", gap: 16, marginBottom: 32, flexWrap: "wrap", alignItems: "center" }}>
-            <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", opacity: 0.7 }}>
-              {t.category}
-            </span>
-            <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, letterSpacing: "0.16em", textTransform: "uppercase", padding: "6px 10px", border: "1px solid #0A1F3A", opacity: 0.8 }}>
-              ● Live
-            </span>
-            <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", opacity: 0.7 }}>
-              {t.partOf}
-            </span>
-          </div>
-
-          <h1 className="display" style={{ fontSize: "clamp(48px, 11vw, 200px)", fontWeight: 400, lineHeight: 0.9, marginBottom: 32, color: "#0A1F3A" }}>
-            Buzomed
-          </h1>
-          <p className="display" style={{ fontSize: "clamp(20px, 3vw, 40px)", fontWeight: 300, fontStyle: "italic", maxWidth: 900, opacity: 0.85, lineHeight: 1.2, color: "#0A1F3A" }}>
-            {t.tagline}
-          </p>
+      <section className="wrap p-section rule-top">
+        <div className="p-grid">
+          <h2>{t.featureLabel}</h2>
+          <ul className="def-list">
+            {t.features.map((f) => (
+              <li key={f.label}>
+                <strong>{f.label}</strong>
+                <span>{f.value}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* ── OVERVIEW ── */}
-      <section style={{ padding: "100px 32px", maxWidth: 1440, margin: "0 auto" }}>
-        <div className="grid-detail">
+      <section className="wrap cta">
+        <div className="cta-inner">
           <div>
-            <div className="eyebrow" style={{ marginBottom: 16 }}>{t.s01_eyebrow}</div>
+            <h2 className="h-section">{t.ctaHeading} {t.ctaSubheading}</h2>
           </div>
-          <div style={{ fontSize: "clamp(18px, 2vw, 22px)", lineHeight: 1.55, color: "var(--ink-soft)" }}>
-            <p style={{ marginBottom: 24 }}>{intro}</p>
-            {t.s01_body1}<br /><br />{t.s01_body2}
+          <div className="hero-actions" style={{ marginTop: 0 }}>
+            <a className="btn" href="https://www.buzomed.com" target="_blank" rel="noopener noreferrer">
+              {t.ctaButton}
+              <span className="bar" aria-hidden />
+            </a>
+            <a className="btn btn-ghost" href="https://www.buzomed.com/contact" target="_blank" rel="noopener noreferrer">
+              {t.ctaContact}
+            </a>
           </div>
-        </div>
-      </section>
-
-      {/* ── EXPERT LAYER ── */}
-      <section style={{ padding: "100px 32px", maxWidth: 1440, margin: "0 auto", borderTop: "1px solid var(--line-soft)" }}>
-        <div className="grid-detail">
-          <div>
-            <div className="eyebrow" style={{ marginBottom: 16 }}>{t.s02_eyebrow}</div>
-            <h3 className="display" style={{ fontSize: "clamp(24px, 3vw, 40px)", lineHeight: 1.05 }}>{t.s02_heading}</h3>
-          </div>
-          <div style={{ fontSize: 19, lineHeight: 1.65, color: "var(--ink-soft)" }}>
-            {t.s02_body1}<br /><br />{t.s02_body2}
-          </div>
-        </div>
-      </section>
-
-      {/* ── CORE WORKFLOW ── */}
-      <section style={{ padding: "100px 32px", maxWidth: 1440, margin: "0 auto", borderTop: "1px solid var(--line-soft)" }}>
-        <div className="grid-detail">
-          <div>
-            <div className="eyebrow" style={{ marginBottom: 16 }}>{t.s03_eyebrow}</div>
-            <h3 className="display" style={{ fontSize: "clamp(24px, 3vw, 40px)", lineHeight: 1.05 }}>{t.s03_heading}</h3>
-          </div>
-          <div style={{ fontSize: 19, lineHeight: 1.65, color: "var(--ink-soft)" }}>
-            <p style={{ marginBottom: 20 }}>{t.s03_body1}</p>
-            <p style={{ marginBottom: 20 }}>{t.s03_body2}</p>
-            <p>{t.s03_body3}</p>
-          </div>
-        </div>
-      </section>
-
-      {/* ── COMPANIES & EMPLOYEES ── */}
-      <section style={{ padding: "100px 32px", maxWidth: 1440, margin: "0 auto", borderTop: "1px solid var(--line-soft)" }}>
-        <div className="grid-detail">
-          <div>
-            <div className="eyebrow" style={{ marginBottom: 16 }}>{t.s04_eyebrow}</div>
-            <h3 className="display" style={{ fontSize: "clamp(24px, 3vw, 40px)", lineHeight: 1.05 }}>{t.s04_heading}</h3>
-          </div>
-          <div style={{ fontSize: 19, lineHeight: 1.65, color: "var(--ink-soft)" }}>
-            <p style={{ marginBottom: 20 }}>{t.s04_body1}</p>
-            <p style={{ marginBottom: 20 }}>{t.s04_body2}</p>
-            <p>{t.s04_body3}</p>
-          </div>
-        </div>
-      </section>
-
-      {/* ── RECALLS ── */}
-      <section style={{ padding: "100px 32px", maxWidth: 1440, margin: "0 auto", borderTop: "1px solid var(--line-soft)" }}>
-        <div className="grid-detail">
-          <div>
-            <div className="eyebrow" style={{ marginBottom: 16 }}>{t.s05_eyebrow}</div>
-            <h3 className="display" style={{ fontSize: "clamp(24px, 3vw, 40px)", lineHeight: 1.05 }}>{t.s05_heading}</h3>
-          </div>
-          <div style={{ fontSize: 19, lineHeight: 1.65, color: "var(--ink-soft)" }}>
-            <p style={{ marginBottom: 20 }}>{t.s05_body1}</p>
-            <p>{t.s05_body2}</p>
-          </div>
-        </div>
-      </section>
-
-      {/* ── VACCINATIONS ── */}
-      <section style={{ padding: "100px 32px", maxWidth: 1440, margin: "0 auto", borderTop: "1px solid var(--line-soft)" }}>
-        <div className="grid-detail">
-          <div>
-            <div className="eyebrow" style={{ marginBottom: 16 }}>{t.s06_eyebrow}</div>
-            <h3 className="display" style={{ fontSize: "clamp(24px, 3vw, 40px)", lineHeight: 1.05 }}>{t.s06_heading}</h3>
-          </div>
-          <div style={{ fontSize: 19, lineHeight: 1.65, color: "var(--ink-soft)" }}>
-            <p style={{ marginBottom: 20 }}>{t.s06_body1}</p>
-            <p>{t.s06_body2}</p>
-          </div>
-        </div>
-      </section>
-
-      {/* ── REPORTS ── */}
-      <section style={{ padding: "100px 32px", maxWidth: 1440, margin: "0 auto", borderTop: "1px solid var(--line-soft)" }}>
-        <div className="grid-detail">
-          <div>
-            <div className="eyebrow" style={{ marginBottom: 16 }}>{t.s07_eyebrow}</div>
-            <h3 className="display" style={{ fontSize: "clamp(24px, 3vw, 40px)", lineHeight: 1.05 }}>{t.s07_heading}</h3>
-          </div>
-          <div style={{ fontSize: 19, lineHeight: 1.65, color: "var(--ink-soft)" }}>
-            <p style={{ marginBottom: 20 }}>{t.s07_body1}</p>
-            <p>{t.s07_body2}</p>
-          </div>
-        </div>
-      </section>
-
-      {/* ── CONTRACTS ── */}
-      <section style={{ padding: "100px 32px", maxWidth: 1440, margin: "0 auto", borderTop: "1px solid var(--line-soft)" }}>
-        <div className="grid-detail">
-          <div>
-            <div className="eyebrow" style={{ marginBottom: 16 }}>{t.s08_eyebrow}</div>
-            <h3 className="display" style={{ fontSize: "clamp(24px, 3vw, 40px)", lineHeight: 1.05 }}>{t.s08_heading}</h3>
-          </div>
-          <div style={{ fontSize: 19, lineHeight: 1.65, color: "var(--ink-soft)" }}>
-            <p style={{ marginBottom: 20 }}>{t.s08_body1}</p>
-            <p>{t.s08_body2}</p>
-          </div>
-        </div>
-      </section>
-
-      {/* ── SECURITY ── */}
-      <section style={{ padding: "100px 32px", maxWidth: 1440, margin: "0 auto", borderTop: "1px solid var(--line-soft)" }}>
-        <div className="grid-detail">
-          <div>
-            <div className="eyebrow" style={{ marginBottom: 16 }}>{t.s09_eyebrow}</div>
-            <h3 className="display" style={{ fontSize: "clamp(24px, 3vw, 40px)", lineHeight: 1.05 }}>{t.s09_heading}</h3>
-          </div>
-          <div style={{ fontSize: 19, lineHeight: 1.65, color: "var(--ink-soft)" }}>
-            <p style={{ marginBottom: 20 }}>{t.s09_body1}</p>
-            <p style={{ marginBottom: 20 }}>{t.s09_body2}</p>
-            <p>{t.s09_body3}</p>
-          </div>
-        </div>
-      </section>
-
-      {/* ── ACCESS & SUBSCRIPTION ── */}
-      <section style={{ padding: "100px 32px", maxWidth: 1440, margin: "0 auto", borderTop: "1px solid var(--line-soft)" }}>
-        <div className="grid-detail">
-          <div>
-            <div className="eyebrow" style={{ marginBottom: 16 }}>{t.s10_eyebrow}</div>
-            <h3 className="display" style={{ fontSize: "clamp(24px, 3vw, 40px)", lineHeight: 1.05 }}>{t.s10_heading}</h3>
-          </div>
-          <div style={{ fontSize: 19, lineHeight: 1.65, color: "var(--ink-soft)" }}>
-            <p style={{ marginBottom: 20 }}>{t.s10_body1}</p>
-            <p style={{ marginBottom: 20 }}>{t.s10_body2}</p>
-            <p>{t.s10_body3}</p>
-          </div>
-        </div>
-      </section>
-
-      {/* ── HR PORTAL & IRIS ── */}
-      <section style={{ padding: "100px 32px", maxWidth: 1440, margin: "0 auto", borderTop: "1px solid var(--line-soft)" }}>
-        <div className="grid-detail">
-          <div>
-            <div className="eyebrow" style={{ marginBottom: 16 }}>{t.s11_eyebrow}</div>
-            <h3 className="display" style={{ fontSize: "clamp(24px, 3vw, 40px)", lineHeight: 1.05 }}>{t.s11_heading}</h3>
-          </div>
-          <div style={{ fontSize: 19, lineHeight: 1.65, color: "var(--ink-soft)" }}>
-            <p style={{ marginBottom: 20 }}>{t.s11_body1}</p>
-            <p>{t.s11_body2}</p>
-          </div>
-        </div>
-      </section>
-
-      {/* ── FEATURE GRID ── */}
-      <section style={{ padding: "100px 32px", maxWidth: 1440, margin: "0 auto", borderTop: "1px solid var(--line-soft)" }}>
-        <div className="eyebrow" style={{ marginBottom: 48 }}>{t.featureLabel}</div>
-        <div className="grid-4col" style={{ gap: 2 }}>
-          {t.features.map((item) => (
-            <div key={item.label} style={{ background: "var(--paper-tint)", padding: "32px 28px", borderLeft: "2px solid var(--buzomed, #4A90C4)" }}>
-              <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, letterSpacing: "0.14em", textTransform: "uppercase", opacity: 0.6, marginBottom: 10 }}>
-                {item.label}
-              </div>
-              <div style={{ fontSize: 16, lineHeight: 1.45 }}>{item.value}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ── CTA ── */}
-      <section style={{ padding: "100px 32px", maxWidth: 1440, margin: "0 auto", borderTop: "1px solid var(--line-soft)", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 32 }}>
-        <div>
-          <div className="eyebrow" style={{ marginBottom: 16 }}>{t.ctaEyebrow}</div>
-          <h3 className="display" style={{ fontSize: "clamp(28px, 4vw, 56px)", lineHeight: 1.0 }}>
-            {t.ctaHeading}<br />
-            <em style={{ fontStyle: "italic", fontWeight: 500, fontVariationSettings: "'opsz' 144, 'wght' 500" }}>
-              {t.ctaSubheading}
-            </em>
-          </h3>
-        </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 16, alignItems: "flex-start" }}>
-          <a href="https://www.buzomed.com" target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", padding: "20px 40px", background: "var(--ink)", color: "var(--paper)", fontFamily: "var(--font-mono)", fontSize: 13, letterSpacing: "0.14em", textTransform: "uppercase" }}>
-            {t.ctaButton}
-          </a>
-          <a href="https://www.buzomed.com/contact" target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", padding: "20px 40px", border: "1px solid var(--ink)", color: "var(--ink)", fontFamily: "var(--font-mono)", fontSize: 13, letterSpacing: "0.14em", textTransform: "uppercase" }}>
-            {t.ctaContact}
-          </a>
-          <Link href="/work" style={{ fontFamily: "var(--font-mono)", fontSize: 12, letterSpacing: "0.12em", textTransform: "uppercase", opacity: 0.6 }}>
-            {t.ctaBack}
-          </Link>
         </div>
       </section>
     </div>

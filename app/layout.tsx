@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
+import "@fontsource-variable/schibsted-grotesk";
+import "@fontsource-variable/source-serif-4/opsz.css";
+import "@fontsource-variable/source-serif-4/opsz-italic.css";
 import "../styles/globals.css";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
@@ -7,14 +10,14 @@ import Analytics from "../components/Analytics";
 import CookieConsent from "../components/CookieConsent";
 
 export const metadata: Metadata = {
-  title: "Verumsell — AI-powered apps built on real expertise",
+  title: "Verumsell — software built on real expertise",
   description:
-    "An independent product studio building expert-driven AI applications across health, education, relationships, and professional training.",
+    "Verumsell builds compliance and safety software for occupational medicine, workplace safety, safety deadlines and AI agents — for Romania and the DACH region.",
   metadataBase: new URL("https://www.verumsell.com"),
   openGraph: {
-    title: "Verumsell — AI-powered apps built on real expertise",
+    title: "Verumsell — software built on real expertise",
     description:
-      "An independent product studio building expert-driven AI applications.",
+      "Compliance and safety software for Romania and the DACH region.",
     url: "https://www.verumsell.com",
     siteName: "Verumsell",
     type: "website",
