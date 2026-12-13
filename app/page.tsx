@@ -144,7 +144,7 @@ export default function Home() {
       <section className="wrap expertise">
         <div className="expertise-grid">
           <figure className="portrait">
-            <img src="/brand/colin.JPG" alt="Colin Buzoianu" />
+            <img src="/brand/colin-portrait.jpg" alt="Colin Buzoianu" />
             <figcaption>Colin Buzoianu, founder</figcaption>
           </figure>
 

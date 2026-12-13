@@ -301,7 +301,7 @@ img { max-width: 100%; }
 .expertise { padding-top: clamp(72px, 9vw, 128px); padding-bottom: clamp(72px, 9vw, 128px); }
 .expertise-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
 .portrait { position: relative; }
-.portrait img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; filter: grayscale(100%) contrast(1.05); }
+.portrait img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top;  }
 .portrait figcaption { font-size: 14px; color: var(--ink-muted); margin-top: 12px; }
 .portrait::after { content: ""; position: absolute; left: -14px; top: 28px; width: 72px; height: 6px; background: var(--bar); }
 
