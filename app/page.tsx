@@ -86,7 +86,7 @@ export default function Home() {
       <section className="wrap hero">
         <h1 className="hero-title" aria-label="Software built on real expertise.">
           <span className="hero-line" aria-hidden>
-            <span className="hero-word">Software built</span>
+            <span className="hero-word">Software built{" "}</span>
             <span className="hero-bar" />
           </span>
           <span className="hero-line hero-line-2" aria-hidden>
