@@ -60,8 +60,9 @@ export default function Home() {
             <p style={{ fontSize: 18, lineHeight: 1.65, color: "var(--ink-soft)" }}>
               Anyone can wrap a chatbot. We build expert systems — occupational medicine software
               for the workflow Romanian clinics actually run on (Buzomed), AI governance analysis
-              grounded in EU law (WLS), and instrumented ergonomics assessment scored against a
-              documented ISO standard — no camera, no wearables, no sensors (Statura Labs Dynamics).
+              grounded in EU law (WLS), a compliance radar that keeps every safety deadline in the
+              green (GED), and an occupational safety and environmental-protection platform built
+              for the law of each DACH country (Statura Labs Dynamics).
             </p>
             <p style={{ fontSize: 18, lineHeight: 1.65, color: "var(--ink-soft)" }}>
               The AI is the delivery layer. The expertise is the product — years of health &amp;
@@ -196,7 +197,7 @@ export default function Home() {
           />
           <SubBrandCard
             name="Buzomed"
-            description="Occupational medicine practice management for Romanian clinics, expanding to DACH. Multi-tenant SaaS for the day-to-day of medicina muncii — companies, employees, examinations, reports."
+            description="Occupational medicine practice management for Romanian clinics, expanding to DACH. Multi-tenant SaaS for the day-to-day of medicina muncii — companies, employees, examinations on the official forms, signed fișe, reports, and an HR portal for client companies."
             href="/work/buzomed"
             background="var(--buzomed)"
             textColor="var(--paper)"

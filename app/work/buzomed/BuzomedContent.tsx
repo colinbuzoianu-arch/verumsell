@@ -28,20 +28,20 @@ const T = {
     s03_eyebrow: "03 / Flux de lucru principal",
     s03_heading: "Programare → Examinare → Semnare → Arhivare",
     s03_body1:
-      "Fluxul de examinare este inima Buzomed. Fiecare examinare parcurge un ciclu clar: programată → în desfășurare → finalizată (sau anulată / neprezentată). La finalizare, medicul înregistrează verdictul — apt, apt condiționat, inapt temporar sau inapt — împreună cu contraindicații, restricții și intervalul de rechemare recomandat.",
+      "Fluxul de examinare este inima Buzomed. Pagina de examinare ghidează medicul pas cu pas — context, anamneză, examen clinic pe aparate și sisteme, investigații (tensiune, acuitate vizuală, audiometrie, spirometrie) și verdict: apt, apt condiționat, inapt temporar sau inapt, cu restricții și intervalul de rechemare. Un panou de context arată permanent profilul de risc al locului de muncă și istoricul angajatului.",
     s03_body2:
-      "Fișa de aptitudine este generată imediat din datele examinării finalizate. Respectă formatul HG 355/2007, completată automat cu toate datele angajatului, firmei, locului de muncă și medicului. Gata de tipărit din browser, cu un stylesheet dedicat care produce o pagină A4 curată — fără anteturi, fără navigare, doar documentul.",
+      "Datele completate o singură dată ajung direct pe formularele oficiale: fișa de examen medical periodic și, la angajare, Dosarul medical. Medicul vede exact ce se tipărește, iar o listă de verificare înainte de semnare arată ce mai lipsește. Fișa de aptitudine se generează pe formularul oficial HG 355/2007, cu cerințele angajatorului adăugate automat la condiții.",
     s03_body3:
-      "Fișele finalizate sunt arhivate în istoricul documentelor angajatului. Codul profesional, titlul și metoda de semnare a medicului sunt înregistrate în examinare pentru trasabilitate.",
+      "Fișele semnate sunt arhivate în istoricul angajatului, cu codul profesional și metoda de semnare a medicului. Când datele se schimbă după semnare, o fișă deja semnată poate fi corectată sau retrasă printr-o acțiune dedicată, cu motiv și urmă completă în jurnalul de audit — fără să fie nevoie de o examinare nouă.",
 
     s04_eyebrow: "04 / Firme și angajați",
     s04_heading: "Structura reală a cabinetului",
     s04_body1:
       "Firmele sunt unitatea de facturare. Fiecare firmă poate avea mai multe locuri de muncă, iar fiecare loc de muncă poartă un profil de risc (factori fizici, chimici, biologici, ergonomici, psihosociali) cu sugestii automate pe baza codului CAEN. Angajații sunt atribuiți locurilor de muncă — iar această atribuire, cu data de început și motivul, determină tipul de examinare și programarea.",
     s04_body2:
-      "Importul în masă acceptă fișiere CSV sau Excel cu detectare fuzzy a antetelor — cabinetul poate lipi exportul HR existent, iar importatorul determină ce înseamnă fiecare coloană, inclusiv parsarea adreselor românești și a numelor de coloane ambigue precum \"nume\" (care poate însemna nume complet sau prenume, în funcție de context).",
+      "Importul Excel/CSV acceptă exportul HR pe care firma îl are deja: antetul poate fi oriunde în primele rânduri, se citesc toate foile, iar coloanele sunt mapate automat cu AI (și pot fi corectate manual). La reimport, o comparație arată angajații noi, cei lipsă și cei mutați; fiecare import are istoric și poate fi anulat. Firmele noi se completează automat din ANAF după CUI.",
     s04_body3:
-      "Angajații pot fi arhivați (au plecat din firmă, transferați, pensionați) în loc să fie șterși, păstrând istoricul medical. CNP-ul este afișat la cerere printr-o acțiune dedicată de dezvăluire, nu în listele generale.",
+      "Un angajat poate fi transferat la altă firmă-client într-un singur pas: istoricul medical rămâne neatins, controalele deschise se recalculează după noul post, iar examenul la angajare se programează automat. Duplicatele se combină fără pierderi, numele de familie anterior rămâne căutabil, iar căutarea globală (Ctrl K) găsește orice angajat, firmă sau fișă. CNP-ul este afișat doar la cerere.",
 
     s05_eyebrow: "05 / Rechemări și programări",
     s05_heading: "Nimic nu trece neobservat",
@@ -60,16 +60,16 @@ const T = {
     s07_eyebrow: "07 / Rapoarte",
     s07_heading: "Datele care contează pentru cabinet",
     s07_body1:
-      "Secțiunea de rapoarte acoperă trei vizualizări: volumul examinărilor pe lună (cu filtre după firmă și interval de date), prognoza expirărilor (ce angajați sunt scadenți sau depășiți și când) și încărcarea medicilor (examinări per medic pe o perioadă). Toate rapoartele pot fi exportate în CSV.",
+      "Rapoartele acoperă activitatea cabinetului, scadențele, expunerile la noxe, vaccinările, încărcarea fiecărui medic și un snapshot pentru inspecție — cu grafice și export CSV. Raportul de conformitate per firmă arată rata actuală, o prognoză la 30/60/90 de zile și un briefing pentru un control ITM, exportabil în PDF.",
     s07_body2:
-      "Rapoartele anuale pentru firme pot fi redactate într-un editor de text per firmă — un document structurat pe care cabinetul îl produce pentru angajator la finalul fiecărui an contractual, rezumând starea de sănătate și recomandările. Rapoartele imprimabile la nivel de firmă sunt disponibile la cerere.",
+      "Raportul anual către angajator, cerut de HG 355/2007, se generează din datele firmei, cu o narativă redactată de AI pe care medicul o verifică și o ajustează — în loc de ore de redactare manuală.",
 
     s08_eyebrow: "08 / Contracte și facturare",
     s08_heading: "Latura de business a cabinetului",
     s08_body1:
       "Fiecare firmă client poate avea unul sau mai multe contracte (ciornă → activ → expirat / reziliat), cu date de început și sfârșit, valoare și note. Contractele sunt ancora relației de facturare.",
     s08_body2:
-      "Facturile sunt gestionate per firmă — poziții, totaluri, dată de emitere, scadență și status (ciornă / emisă / plătită / restantă). Numerotarea facturilor este automată. Datele proprii ale cabinetului (denumire, CIF, adresă, cont bancar) sunt configurate o singură dată și aplicate pe fiecare factură.",
+      "Facturile sunt gestionate per firmă — poziții, totaluri, scadență și status (ciornă / emisă / plătită / restantă), cu numerotare automată. Pentru firmele care vin printr-o rețea medicală (MedLife, Regina Maria etc.), cabinetul facturează intermediarul, în timp ce fișa și raportul rămân pe numele firmei reale.",
 
     s09_eyebrow: "09 / Securitate și multi-tenant",
     s09_heading: "Conformitate GDPR de la zero",
@@ -78,7 +78,7 @@ const T = {
     s09_body2:
       "CNP-ul este stocat criptat AES-256-GCM cu un salt unic derivat per chiriaș. Decriptarea are loc doar la acțiunea explicită a utilizatorului, printr-o componentă dedicată de dezvăluire. Hash-ul CNP-ului este stocat separat pentru verificări de duplicare, fără a fi necesară decriptarea în masă.",
     s09_body3:
-      "Toate acțiunile sensibile sunt scrise într-un jurnal de audit imutabil cu actor, acțiune, tip de entitate, ID entitate și marcaj de timp. Controlul accesului bazat pe roluri (practice_admin, practitioner, assistant, company_hr) controlează ce poate vedea și face fiecare utilizator — configurabil per cabinet fără modificări de cod.",
+      "Toate acțiunile sensibile sunt scrise într-un jurnal de audit imutabil. Controlul accesului pe roluri (administrator cabinet, medic, asistent, HR firmă) decide ce vede și ce face fiecare; autentificarea în doi pași cu aplicație de autentificare e disponibilă pentru toate rolurile. Integrările se fac prin chei API și webhook-uri.",
 
     s10_eyebrow: "10 / Acces și abonament",
     s10_heading: "Acces pe bază de invitație",
@@ -87,27 +87,35 @@ const T = {
     s10_body2:
       "Abonamentul este lunar, calculat în funcție de numărul de angajați gestionați în platformă. Nu există plată cu cardul în aplicație — facturarea se face manual de către Verumsell, pe baza unui contract.",
     s10_body3:
-      "Tenanți demo cu date realiste pre-populate sunt disponibili pentru prezentări și pentru onboarding-ul medicilor, fără a atinge datele de producție. Sistemul aplică limitele abonamentului — adăugarea unui angajat peste pragul convenit afișează un prompt clar, nu un eșec silențios.",
+      "Prospecții pot încerca un demo public, cu date fictive, pe baza unui link primit de la noi, iar cabinetele noi pornesc cu tenanți demo pentru instruire — fără a atinge datele de producție. Sistemul aplică limitele abonamentului cu un mesaj clar, nu cu o eroare tăcută.",
+
+    s11_eyebrow: "11 / Portal HR și asistentul Iris",
+    s11_heading: "Pentru firmă și pentru cabinet",
+    s11_body1: "Firmele-client au propriul portal HR: la autentificare văd grafice cu starea de conformitate a angajaților și pot descărca fișele de aptitudine semnate — fără acces la detalii medicale. Firma nu mai sună la cabinet ca să afle cine e scadent.",
+    s11_body2: "În aplicație, Iris — asistentul AI al platformei — răspunde la întrebări despre Buzomed și medicina muncii în limbajul utilizatorului: unde se află o funcție, ce buton trebuie apăsat, cum se corectează o fișă semnată. E construită pentru medici și asistente care nu vor să citească un manual.",
 
     featureLabel: "Rezumat funcționalități",
     features: [
-      { label: "Flux examinări", value: "Programare → verdict → fișă semnată" },
+      { label: "Flux examinări", value: "Pas cu pas → fișă semnată pe formular oficial" },
+      { label: "Formulare oficiale", value: "Examen periodic, Dosar medical, fișă HG 355/2007" },
+      { label: "Corectare fișă semnată", value: "Cu motiv și urmă de audit" },
       { label: "Criptare CNP", value: "AES-256-GCM, salt per tenant" },
       { label: "Izolare tenant", value: "Supabase RLS la nivelul bazei de date" },
-      { label: "Import în masă", value: "CSV/Excel cu detectare fuzzy antete" },
-      { label: "Motor rechemări", value: "Programare automată pe baza intervalului" },
-      { label: "Profiluri risc locuri de muncă", value: "Sugestii factori de risc pe baza CAEN" },
+      { label: "Import în masă", value: "Excel/CSV, mapare AI, diff, istoric și anulare" },
+      { label: "Transfer angajat", value: "La altă firmă, într-un singur pas" },
+      { label: "Motor rechemări", value: "Scadențe automate, programare în masă" },
+      { label: "Profiluri risc", value: "Moștenite de angajații locului de muncă" },
       { label: "Evidență vaccinări", value: "Istoric complet per angajat" },
       { label: "Evenimente medicale", value: "Accidente, îmbolnăviri, prim ajutor" },
-      { label: "Rapoarte", value: "Volum, expirări, încărcare medici" },
-      { label: "Rapoarte anuale firme", value: "Editor text + layout imprimare" },
-      { label: "Contracte și facturi", value: "Per firmă, numerotare automată" },
-      { label: "Control acces pe roluri", value: "Admin, medic, asistent, HR" },
-      { label: "Jurnal audit", value: "Imutabil, actor + acțiune + entitate" },
-      { label: "Abonament", value: "Lunar, după numărul de angajați" },
-      { label: "Facturare", value: "Manuală, de către Verumsell, pe bază de contract" },
+      { label: "Rapoarte", value: "Activitate, scadențe, noxe, inspecție" },
+      { label: "Conformitate", value: "Prognoză 30/60/90 zile, briefing ITM" },
+      { label: "Raport anual", value: "HG 355/2007, narativă AI" },
+      { label: "Portal HR", value: "Grafice conformitate + fișe semnate" },
+      { label: "Asistent AI", value: "Iris, în aplicație" },
+      { label: "Facturare", value: "Per firmă și prin intermediari" },
+      { label: "Securitate", value: "Roluri, 2FA, jurnal audit" },
+      { label: "Integrări", value: "Chei API și webhook-uri" },
       { label: "Acces", value: "La cerere, pe bază de invitație" },
-      { label: "Tenanți demo", value: "Date pre-populate pentru onboarding" },
     ],
 
     ctaEyebrow: "Începe",
@@ -140,20 +148,20 @@ const T = {
     s03_eyebrow: "03 / Core workflow",
     s03_heading: "Schedule → Examine → Sign → Archive",
     s03_body1:
-      "The examination workflow is the heart of Buzomed. Each examination moves through a clear lifecycle: scheduled → in_progress → completed (or cancelled / no_show). At completion, the practitioner records the verdict — apt, apt condiționat, inapt temporar, or inapt — along with contraindications, restrictions, and the recommended recall interval.",
+      "The examination workflow is the heart of Buzomed. The examination page guides the practitioner step by step — context, history, the clinical exam by organ system, measurements (blood pressure, vision, audiometry, spirometry) and the verdict: apt, apt condiționat, inapt temporar or inapt, with restrictions and the recall interval. A context panel keeps the workplace risk profile and the employee's history in view throughout.",
     s03_body2:
-      "The fișă de aptitudine is generated immediately from the completed examination data. It follows the HG 355/2007 format, pre-filled with all employee, company, workplace, and practitioner data. Print-ready from the browser, with a dedicated print stylesheet that produces a clean A4 page — no headers, no nav, just the document.",
+      "What is entered once lands directly on the official forms: the periodic examination sheet and, for pre-employment exams, the Dosar medical. The practitioner sees exactly what will print, and a pre-sign checklist shows what is still missing. The fișă de aptitudine is generated on the official HG 355/2007 form, with the employer's requirements added to its conditions automatically.",
     s03_body3:
-      "Completed fișe are archived to the employee's document history. The practitioner's professional code, title, and signature method are recorded against the examination for the audit trail.",
+      "Signed fișe are archived to the employee's history, with the practitioner's professional code and signing method. When data changes after signing, an already-signed fișă can be corrected or withdrawn through a dedicated action, with a reason and a full audit trail — no new examination needed.",
 
     s04_eyebrow: "04 / Companies & employees",
     s04_heading: "The actual structure of the practice",
     s04_body1:
       "Companies are the billing unit. Each company can have multiple workplaces, each workplace carries a risk profile (physical, chemical, biological, ergonomic, psychosocial hazards) with auto-suggestions based on CAEN activity code. Employees are assigned to workplaces — and that assignment, with its start date and reason, is what drives examination type and scheduling.",
     s04_body2:
-      "Bulk import accepts CSV or Excel files with fuzzy header detection — the cabinet can paste their existing HR export and the importer figures out which column means what, including Romanian address parsing and ambiguous column names like \"nume\" (which can mean full name or last name depending on context).",
+      "Excel/CSV import takes the HR export a company already has: the header can sit anywhere in the first rows, every sheet is read, and columns are mapped automatically with AI (and can be corrected by hand). On re-import, a diff shows who is new, who is missing and who moved; every import has a history and can be undone. New companies are filled in from ANAF by their CUI.",
     s04_body3:
-      "Employees can be archived (left employment, transferred, retired) rather than deleted, preserving the medical history. CNP is revealed on-demand with a dedicated reveal action, never shown in listing views.",
+      "An employee can be transferred to another client company in one step: the medical history stays untouched, open recalls are recalculated for the new job, and the pre-employment exam is scheduled automatically. Duplicates merge without loss, a former surname stays searchable, and global search (Ctrl K) finds any employee, company or fișă. CNP is revealed only on demand.",
 
     s05_eyebrow: "05 / Recalls & scheduling",
     s05_heading: "Nothing falls through the cracks",
@@ -172,16 +180,16 @@ const T = {
     s07_eyebrow: "07 / Reports",
     s07_heading: "The numbers that matter to the practice",
     s07_body1:
-      "The reports section covers three views: examination volume by month (with company and date-range filters), examination expiration forecast (which employees are due or overdue and when), and practitioner workload (examinations per practitioner over a period). All reports are exportable to CSV.",
+      "Reports cover practice activity, due dates, hazard exposures, vaccinations, each practitioner's workload and an inspection snapshot — with charts and CSV export. The per-company compliance report shows the current rate, a 30/60/90-day forecast and a briefing for a labour-inspectorate (ITM) visit, exportable as PDF.",
     s07_body2:
-      "Annual company reports can be drafted in a prose editor per company — a structured document the cabinet produces for the employer at the end of each contractual year, summarising health status and recommendations. Company-level printable reports are available on demand.",
+      "The annual report to the employer required by HG 355/2007 is generated from the company's data, with an AI-drafted narrative the practitioner reviews and adjusts — instead of hours of writing by hand.",
 
     s08_eyebrow: "08 / Contracts & invoicing",
     s08_heading: "The business side of the cabinet",
     s08_body1:
       "Each client company can have one or more contracts (draft → active → expired / terminated), with start and end dates, value, and notes. Contracts are the anchor for the billing relationship.",
     s08_body2:
-      "Invoices are managed per company — line items, totals, issue date, due date, and status (draft / issued / paid / overdue). Invoice numbers are auto-sequenced. The practice's own issuer details (name, CIF, address, bank account) are configured once and stamped on every invoice.",
+      "Invoices are managed per company — line items, totals, due date and status (draft / issued / paid / overdue), auto-numbered. For companies that come through a medical network (MedLife, Regina Maria and others), the practice invoices the intermediary, while the fișă and the annual report stay in the name of the real employer.",
 
     s09_eyebrow: "09 / Security & multi-tenancy",
     s09_heading: "GDPR-grade from the ground up",
@@ -190,7 +198,7 @@ const T = {
     s09_body2:
       "CNP is stored AES-256-GCM encrypted with a unique salt derived per tenant. Decryption only happens on explicit user action in a dedicated reveal component. The hash of the CNP is stored separately for deduplication checks without ever needing to decrypt in bulk.",
     s09_body3:
-      "All sensitive actions are written to an immutable audit log with actor, action, entity type, entity ID, and timestamp. Role-based access (practice_admin, practitioner, assistant, company_hr) controls what each user can see and do — configurable per practice without touching code.",
+      "All sensitive actions are written to an immutable audit log. Role-based access (practice admin, practitioner, assistant, company HR) decides what each user sees and does; two-factor sign-in with an authenticator app is available for every role. Integrations run through API keys and webhooks.",
 
     s10_eyebrow: "10 / Access & subscription",
     s10_heading: "Invite-only access",
@@ -199,27 +207,35 @@ const T = {
     s10_body2:
       "Billing is a monthly subscription based on the number of employees managed in the platform. There is no in-app card payment — invoicing is handled manually by Verumsell against a contract.",
     s10_body3:
-      "Demo tenants with realistic seeded data are available for walkthroughs and practitioner onboarding, without touching production data. The system enforces the subscription caps — adding an employee beyond the agreed threshold surfaces a clear prompt rather than failing silently.",
+      "Prospects can try a public demo with fictional data via a link we send them, and new practices start with demo tenants for training — without touching production data. The system enforces the subscription caps with a clear prompt rather than failing silently.",
+
+    s11_eyebrow: "11 / HR portal & the Iris assistant",
+    s11_heading: "For the company and for the practice",
+    s11_body1: "Client companies get their own HR portal: on login they see charts of their employees' compliance status and can download signed fișe de aptitudine — with no access to clinical detail. The company no longer has to phone the practice to find out who is due.",
+    s11_body2: "Inside the app, Iris — the platform's AI assistant — answers questions about Buzomed and occupational medicine in the user's own terms: where a feature lives, which button to press, how to correct a signed fișă. It is built for doctors and nurses who would rather not read a manual.",
 
     featureLabel: "Feature summary",
     features: [
-      { label: "Examination workflow", value: "Schedule → verdict → signed fișă" },
+      { label: "Examination workflow", value: "Step by step → signed fișă on the official form" },
+      { label: "Official forms", value: "Periodic sheet, Dosar medical, HG 355/2007 fișă" },
+      { label: "Signed-fișă correction", value: "With reason and audit trail" },
       { label: "CNP encryption", value: "AES-256-GCM, per-tenant salt" },
       { label: "Tenant isolation", value: "Supabase RLS at database layer" },
-      { label: "Bulk import", value: "CSV/Excel with fuzzy header detection" },
-      { label: "Recall engine", value: "Automated scheduling from interval" },
-      { label: "Workplace risk profiles", value: "CAEN-keyed hazard suggestions" },
+      { label: "Bulk import", value: "Excel/CSV, AI mapping, diff, history and undo" },
+      { label: "Employee transfer", value: "To another company, in one step" },
+      { label: "Recall engine", value: "Automatic due dates, bulk scheduling" },
+      { label: "Risk profiles", value: "Inherited by the workplace's employees" },
       { label: "Vaccination records", value: "Full history per employee" },
       { label: "Medical events", value: "Accidents, illness, first aid" },
-      { label: "Reports", value: "Volume, expiration, practitioner workload" },
-      { label: "Annual company reports", value: "Prose editor + print layout" },
-      { label: "Contracts & invoices", value: "Per-company, auto-numbered" },
-      { label: "Role-based access", value: "Admin, practitioner, assistant, HR" },
-      { label: "Audit log", value: "Immutable, actor + action + entity" },
-      { label: "Subscription", value: "Monthly, by active employee count" },
-      { label: "Invoicing", value: "Handled manually by Verumsell, per contract" },
+      { label: "Reports", value: "Activity, due dates, hazards, inspection" },
+      { label: "Compliance", value: "30/60/90-day forecast, ITM briefing" },
+      { label: "Annual report", value: "HG 355/2007, AI narrative" },
+      { label: "HR portal", value: "Compliance charts + signed fișe" },
+      { label: "AI assistant", value: "Iris, inside the app" },
+      { label: "Invoicing", value: "Per company and via intermediaries" },
+      { label: "Security", value: "Roles, 2FA, audit log" },
+      { label: "Integrations", value: "API keys and webhooks" },
       { label: "Access", value: "On request, invite-only" },
-      { label: "Demo tenants", value: "Seeded data for onboarding" },
     ],
 
     ctaEyebrow: "Get started",
@@ -520,6 +536,20 @@ export default function BuzomedContent() {
             <p style={{ marginBottom: 20 }}>{t.s10_body1}</p>
             <p style={{ marginBottom: 20 }}>{t.s10_body2}</p>
             <p>{t.s10_body3}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── HR PORTAL & IRIS ── */}
+      <section style={{ padding: "100px 32px", maxWidth: 1440, margin: "0 auto", borderTop: "1px solid var(--line-soft)" }}>
+        <div className="grid-detail">
+          <div>
+            <div className="eyebrow" style={{ marginBottom: 16 }}>{t.s11_eyebrow}</div>
+            <h3 className="display" style={{ fontSize: "clamp(24px, 3vw, 40px)", lineHeight: 1.05 }}>{t.s11_heading}</h3>
+          </div>
+          <div style={{ fontSize: 19, lineHeight: 1.65, color: "var(--ink-soft)" }}>
+            <p style={{ marginBottom: 20 }}>{t.s11_body1}</p>
+            <p>{t.s11_body2}</p>
           </div>
         </div>
       </section>

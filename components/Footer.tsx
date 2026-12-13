@@ -48,7 +48,7 @@ export default function Footer() {
           <FooterCol title="Live products">
             <a href="https://www.buzomed.com" target="_blank" rel="noreferrer">Buzomed</a>
             <a href="https://worldlegalservice.com" target="_blank" rel="noreferrer">WLS — World Legal Services</a>
-            <a href="https://statura.verumsell.com" target="_blank" rel="noreferrer">Statura Labs Dynamics</a>
+            <a href="https://staturalabs.com" target="_blank" rel="noreferrer">Statura Labs Dynamics</a>
             <a href="https://getexpirationdate.com" target="_blank" rel="noreferrer">GED — Get Expiration Date</a>
             <a href="https://vivo.verumsell.com" target="_blank" rel="noreferrer">Vivo</a>
           </FooterCol>
