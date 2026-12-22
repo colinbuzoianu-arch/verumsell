@@ -111,7 +111,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="wrap sec rule-top">
+      <section id="company" className="wrap sec rule-top">
         <div className="sec-grid">
           <h2>Company</h2>
           <ul className="def-list">
