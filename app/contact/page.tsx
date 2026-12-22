@@ -52,7 +52,7 @@ export default function ContactPage() {
             {copied ? "Copied" : "Copy address"}
           </button>
         </div>
-        <p className="small" style={{ marginTop: 16 }}>Verumsell SRL, Timișoara, Romania</p>
+        <p className="small" style={{ marginTop: 16 }}>Verumsell SRL, Bvd. 16 Decembrie 1989, nr. 11, 300200 Timișoara, Romania</p>
       </section>
 
       <section className="wrap sec rule-top">

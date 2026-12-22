@@ -133,9 +133,9 @@ export function LegalSection({
 // operator. Pull this from one place so Privacy and Terms never drift out
 // of sync with each other.
 //
-// By the user's choice, the registered office is disclosed at the
-// city/county level only — no street address is published here. CUI,
-// Trade Registry number, and EUID are public Trade Registry facts.
+// The full registered office is published because Romanian Law 365/2002,
+// art. 5 asks online services to state it. CUI, Trade Registry number,
+// and EUID are public Trade Registry facts.
 export const ENTITY = {
   legalName: "Verumsell SRL",
   cui: "51132090",
@@ -145,7 +145,10 @@ export const ENTITY = {
     en: "Trade Registry Office attached to the Timiș Tribunal",
     ro: "Oficiul Registrului Comerțului de pe lângă Tribunalul Timiș",
   },
-  city: "Timișoara, Timiș County, Romania",
+  office: {
+    en: "Bvd. 16 Decembrie 1989, nr. 11, 300200 Timișoara, Romania",
+    ro: "Bvd. 16 Decembrie 1989, nr. 11, 300200 Timișoara, România",
+  },
   email: "legal@verumsell.com",
 };
 
@@ -177,7 +180,7 @@ export function EntityBlock({ lang = "en" }: { lang?: "en" | "ro" }) {
       <br />
       {labels.registeredAt}: {ENTITY.registeredAt[lang]}
       <br />
-      {labels.office}: {ENTITY.city}
+      {labels.office}: {ENTITY.office[lang]}
       <br />
       {labels.contact}:{" "}
       <Link href={`mailto:${ENTITY.email}`} style={{ textDecoration: "underline" }}>

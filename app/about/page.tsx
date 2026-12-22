@@ -116,7 +116,7 @@ export default function AboutPage() {
           <h2>Company</h2>
           <ul className="def-list">
             <li><strong>Name</strong><span>Verumsell SRL</span></li>
-            <li><strong>Registered in</strong><span>Timișoara, Romania</span></li>
+            <li><strong>Registered office</strong><span>Bvd. 16 Decembrie 1989, nr. 11, 300200 Timișoara, Romania</span></li>
             <li><strong>CUI</strong><span>51132090</span></li>
             <li><strong>Trade register</strong><span>J2025002367001</span></li>
             <li><strong>Hosting</strong><span>European Union</span></li>
