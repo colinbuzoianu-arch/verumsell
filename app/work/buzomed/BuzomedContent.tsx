@@ -320,7 +320,7 @@ export default function BuzomedContent() {
     <div lang={lang} style={{ ["--accent" as string]: "var(--buzomed)" }}>
       <div className="p-hero-band" aria-hidden />
       <section className="wrap p-hero">
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, flexWrap: "wrap", marginBottom: 40 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, flexWrap: "wrap", marginBottom: 24 }}>
           <Link href="/work" className="p-back" style={{ marginBottom: 0 }}>{t.backLink}</Link>
           <div className="lang-switch" role="group" aria-label="Language">
             <button type="button" onClick={() => switchLang("ro")} aria-pressed={lang === "ro"}>RO</button>
@@ -342,7 +342,7 @@ export default function BuzomedContent() {
         <div className="p-grid">
           <h2>{label(t.s01_eyebrow)}</h2>
           <div className="prose" style={{ maxWidth: "68ch" }}>
-            <p style={{ fontSize: "clamp(20px, 1.9vw, 24px)", color: "var(--ink)" }}>{intro}</p>
+            <p style={{ fontSize: 18, color: "var(--ink)" }}>{intro}</p>
             <p>{t.s01_body1}</p>
             <p>{t.s01_body2}</p>
           </div>

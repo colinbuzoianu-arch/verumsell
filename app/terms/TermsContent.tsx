@@ -187,7 +187,7 @@ export default function TermsContent() {
         <p>{t.s10_p1}</p>
       </LegalSection>
 
-      <div style={{ height: 80 }} />
+      <div style={{ height: 40 }} />
     </>
   );
 }

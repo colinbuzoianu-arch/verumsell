@@ -21,7 +21,7 @@ export default function CustosArchitectureDeepDive() {
   const c = ARCHITECTURE_COPY[lang];
 
   return (
-    <div style={{ marginTop: 64, border: `1px solid ${INK}`, borderRadius: 2, overflow: "hidden" }}>
+    <div style={{ marginTop: 36, border: `1px solid ${INK}`, borderRadius: 2, overflow: "hidden" }}>
       <div
         style={{
           background: INK,
@@ -45,7 +45,7 @@ export default function CustosArchitectureDeepDive() {
       </div>
 
       <div style={{ padding: "28px 24px 8px", maxWidth: 760 }}>
-        <p style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(19px, 2vw, 23px)", lineHeight: 1.45, color: INK }}>
+        <p style={{ fontFamily: "var(--font-serif)", fontSize: 17, lineHeight: 1.45, color: INK }}>
           {c.quote}
         </p>
       </div>
@@ -89,7 +89,7 @@ export default function CustosArchitectureDeepDive() {
               <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.14em", color: RUST, marginBottom: 10 }}>
                 {String(i + 1).padStart(2, "0")}
               </div>
-              <h4 className="display" style={{ fontSize: "clamp(20px, 2.4vw, 28px)", fontWeight: 600, letterSpacing: "-0.02em", lineHeight: 1.15, marginBottom: 16, color: INK }}>
+              <h4 className="display" style={{ fontSize: 20, fontWeight: 600, letterSpacing: "-0.02em", lineHeight: 1.15, marginBottom: 16, color: INK }}>
                 {s.title}
               </h4>
               {s.blocks.map((b, j) =>
@@ -115,7 +115,7 @@ export default function CustosArchitectureDeepDive() {
             <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.14em", color: RUST, marginBottom: 10 }}>
               {c.stackIndexLabel}
             </div>
-            <h4 className="display" style={{ fontSize: "clamp(20px, 2.4vw, 28px)", fontWeight: 600, letterSpacing: "-0.02em", lineHeight: 1.15, marginBottom: 16, color: INK }}>
+            <h4 className="display" style={{ fontSize: 20, fontWeight: 600, letterSpacing: "-0.02em", lineHeight: 1.15, marginBottom: 16, color: INK }}>
               {c.stackHeading}
             </h4>
             <div style={{ overflowX: "auto" }}>
@@ -164,7 +164,7 @@ export default function CustosArchitectureDeepDive() {
             <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.14em", color: RUST, marginBottom: 10 }}>
               {c.statusIndexLabel}
             </div>
-            <h4 className="display" style={{ fontSize: "clamp(20px, 2.4vw, 28px)", fontWeight: 600, letterSpacing: "-0.02em", lineHeight: 1.15, marginBottom: 16, color: INK }}>
+            <h4 className="display" style={{ fontSize: 20, fontWeight: 600, letterSpacing: "-0.02em", lineHeight: 1.15, marginBottom: 16, color: INK }}>
               {c.statusHeading}
             </h4>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 32 }}>

@@ -168,7 +168,7 @@ export default function Home() {
 
           <div>
             <h2 className="h-section">The expertise comes first. The software follows.</h2>
-            <div className="prose" style={{ marginTop: 28 }}>
+            <div className="prose" style={{ marginTop: 16 }}>
               <p>
                 Verumsell is run by Colin Buzoianu from Timișoara. Before building software he spent
                 more than a decade in enterprise IT service management and years in occupational health
@@ -195,7 +195,7 @@ export default function Home() {
               </li>
             </ul>
 
-            <p style={{ marginTop: 32 }}>
+            <p style={{ marginTop: 20 }}>
               <Link href="/about" className="link">More about the studio</Link>
             </p>
           </div>
@@ -205,7 +205,7 @@ export default function Home() {
       {/* ─────────── MORE WORK ─────────── */}
       <section className="wrap more rule-top">
         <div className="more-head">
-          <h2 className="h-section" style={{ fontSize: "clamp(26px, 3vw, 40px)" }}>Also from the studio</h2>
+          <h2 className="h-section" style={{ fontSize: "clamp(20px, 2vw, 26px)" }}>Also from the studio</h2>
           <Link href="/work" className="link">All products</Link>
         </div>
         <ul className="more-list">
@@ -240,7 +240,7 @@ export default function Home() {
         <div className="cta-inner">
           <div>
             <h2 className="h-section">See a product in a live demo.</h2>
-            <p className="lede" style={{ marginTop: 20 }}>
+            <p className="lede" style={{ marginTop: 12 }}>
               Demos, pilot projects and licences are arranged directly with Colin.
             </p>
           </div>

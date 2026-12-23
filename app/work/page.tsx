@@ -81,7 +81,7 @@ export default function WorkPage() {
           </section>
         );
       })}
-      <div style={{ height: 64 }} />
+      <div style={{ height: 32 }} />
     </>
   );
 }

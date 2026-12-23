@@ -68,7 +68,7 @@ export default function ContactPage() {
           </ul>
         </div>
       </section>
-      <div style={{ height: 64 }} />
+      <div style={{ height: 32 }} />
     </>
   );
 }

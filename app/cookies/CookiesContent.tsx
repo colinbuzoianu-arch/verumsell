@@ -252,7 +252,7 @@ export default function CookiesContent() {
         <p>{t.s6_p1}</p>
       </LegalSection>
 
-      <div style={{ height: 80 }} />
+      <div style={{ height: 40 }} />
     </>
   );
 }

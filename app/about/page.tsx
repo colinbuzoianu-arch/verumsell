@@ -68,7 +68,7 @@ export default function AboutPage() {
           </figure>
           <div>
             <h2 className="h-section">Who builds it</h2>
-            <div className="prose" style={{ marginTop: 28 }}>
+            <div className="prose" style={{ marginTop: 16 }}>
               <p>
                 Verumsell is run by Colin Buzoianu, who works in Romanian, German and English — which is why
                 the products are built for Romania and the DACH region from the start.

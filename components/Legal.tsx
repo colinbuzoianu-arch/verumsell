@@ -60,7 +60,7 @@ export function LegalHero({
   langToggle?: React.ReactNode;
 }) {
   return (
-    <section style={{ padding: "160px 32px 60px", maxWidth: 880, margin: "0 auto" }}>
+    <section style={{ padding: "104px 32px 32px", maxWidth: 880, margin: "0 auto" }}>
       {langToggle && (
         <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 24 }}>
           {langToggle}
@@ -72,7 +72,7 @@ export function LegalHero({
       </div>
       <h1
         className="display"
-        style={{ fontSize: "clamp(36px, 6vw, 64px)", fontWeight: 300, marginBottom: 20 }}
+        style={{ fontSize: "clamp(30px, 3.6vw, 42px)", fontWeight: 600, marginBottom: 20 }}
       >
         {title}
       </h1>
@@ -105,7 +105,7 @@ export function LegalSection({
   children: React.ReactNode;
 }) {
   return (
-    <section style={{ padding: "40px 32px", maxWidth: 880, margin: "0 auto", borderTop: "1px solid var(--line-soft)" }}>
+    <section style={{ padding: "26px 32px", maxWidth: 880, margin: "0 auto", borderTop: "1px solid var(--line-soft)" }}>
       <div style={{ display: "flex", gap: 24, alignItems: "flex-start" }}>
         <div
           style={{
@@ -119,7 +119,7 @@ export function LegalSection({
           {String(index).padStart(2, "0")}
         </div>
         <div style={{ flex: 1 }}>
-          <h2 className="display" style={{ fontSize: "clamp(22px, 3vw, 30px)", marginBottom: 16, lineHeight: 1.1 }}>
+          <h2 className="display" style={{ fontSize: 20, marginBottom: 10, lineHeight: 1.1 }}>
             {title}
           </h2>
           <div style={{ fontSize: 16, lineHeight: 1.75, color: "var(--ink-soft)" }}>{children}</div>

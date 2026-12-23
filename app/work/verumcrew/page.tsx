@@ -92,7 +92,7 @@ export default function VerumcrewPage() {
       <section className="wrap p-section rule-top">
         <div className="p-grid">
           <h2>Why it exists</h2>
-          <div className="prose" style={{ fontSize: "clamp(19px, 1.7vw, 22px)", maxWidth: "62ch" }}>
+          <div className="prose" style={{ fontSize: 18, maxWidth: "62ch" }}>
             <p>
               Small companies tend to look for customers when the work runs out, which is the worst moment to
               start. When there is plenty of work, nobody has the time.
@@ -140,7 +140,7 @@ export default function VerumcrewPage() {
         <div className="cta-inner">
           <div>
             <h2 className="h-section">Find out what a crew could do for you.</h2>
-            <p className="lede" style={{ marginTop: 20 }}>
+            <p className="lede" style={{ marginTop: 12 }}>
               Every crew is set up by hand around one business, so Verumcrew is by invitation. Requests are read
               personally.
             </p>

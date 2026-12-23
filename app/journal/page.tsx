@@ -53,7 +53,7 @@ export default function JournalPage() {
             <li key={p.slug} className="journal-li">
               <span className="small" style={{ fontFamily: "var(--font-sans)" }}>{p.category}</span>
               <div>
-                <h2 style={{ fontSize: "clamp(22px, 2.4vw, 32px)", fontWeight: 600, letterSpacing: "-0.02em", lineHeight: 1.1, marginBottom: 10 }}>
+                <h2 style={{ fontSize: 20, fontWeight: 600, letterSpacing: "-0.02em", lineHeight: 1.2, marginBottom: 6 }}>
                   {p.title}
                 </h2>
                 <p className="prose" style={{ fontSize: 17 }}>{p.excerpt}</p>

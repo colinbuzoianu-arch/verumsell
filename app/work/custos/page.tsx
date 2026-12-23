@@ -130,10 +130,10 @@ export default function CustosPage() {
 
       {/* ── HOW IT WORKS ── */}
       <section id="how" className="wrap p-section" style={{ scrollMarginTop: 72 }}>
-        <div className="p-grid" style={{ marginBottom: 48 }}>
+        <div className="p-grid" style={{ marginBottom: 28 }}>
           <h2>How it works</h2>
           <div>
-            <p className="h-section" style={{ fontSize: "clamp(26px, 3vw, 40px)", maxWidth: "22ch" }}>
+            <p className="h-section" style={{ fontSize: "clamp(20px, 2vw, 26px)", maxWidth: "34ch" }}>
               One checkpoint on the path every agent already takes.
             </p>
             <p className="prose" style={{ marginTop: 16 }}>
@@ -197,10 +197,10 @@ export default function CustosPage() {
 
       {/* ── POLICIES ── */}
       <section id="policy" className="wrap p-section rule-top">
-        <div className="p-grid" style={{ marginBottom: 40 }}>
+        <div className="p-grid" style={{ marginBottom: 24 }}>
           <h2>Policies</h2>
           <div>
-            <p className="h-section" style={{ fontSize: "clamp(26px, 3vw, 40px)", maxWidth: "22ch" }}>
+            <p className="h-section" style={{ fontSize: "clamp(20px, 2vw, 26px)", maxWidth: "34ch" }}>
               Write the rule once. It holds on every call.
             </p>
             <p className="prose" style={{ marginTop: 16 }}>
@@ -291,9 +291,9 @@ export default function CustosPage() {
 
       {/* ── OPEN CORE ── */}
       <section id="open" className="wrap p-section rule-top">
-        <div className="p-grid" style={{ marginBottom: 40 }}>
+        <div className="p-grid" style={{ marginBottom: 24 }}>
           <h2>Open core</h2>
-          <p className="h-section" style={{ fontSize: "clamp(26px, 3vw, 40px)", maxWidth: "22ch" }}>
+          <p className="h-section" style={{ fontSize: "clamp(20px, 2vw, 26px)", maxWidth: "34ch" }}>
             Read the code that guards your agents.
           </p>
         </div>

@@ -67,7 +67,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
       <section className="wrap p-section rule-top">
         <div className="p-grid">
           <h2>What it is</h2>
-          <div className="prose" style={{ fontSize: "clamp(19px, 1.7vw, 22px)", maxWidth: "62ch" }}>
+          <div className="prose" style={{ fontSize: 18, maxWidth: "62ch" }}>
             <p>{p.description}</p>
           </div>
         </div>
@@ -119,7 +119,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
       </section>
 
       <section className="wrap p-section rule-top">
-        <h2 className="h-section" style={{ fontSize: "clamp(24px, 2.6vw, 34px)", marginBottom: 32 }}>More products</h2>
+        <h2 className="h-section" style={{ fontSize: "clamp(19px, 1.8vw, 22px)", marginBottom: 20 }}>More products</h2>
         <div className="p-more">
           {others.map((o) => (
             <Link key={o.slug} href={`/work/${o.slug}`} style={{ ["--accent" as string]: o.accent }}>
