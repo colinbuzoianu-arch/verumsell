@@ -24,7 +24,8 @@ export default function Footer() {
               <li><Link href="/work/buzomed">Buzomed</Link></li>
               <li><Link href="/work/ged">GED</Link></li>
               <li><Link href="/work/statura-labs-dynamics">Statura Labs Dynamics</Link></li>
-              <li><Link href="/work/mandate">Mandate</Link></li>
+              <li><Link href="/work/custos">Custos</Link></li>
+              <li><Link href="/work/verumcrew">Verumcrew</Link></li>
               <li><a href="https://worldlegalservice.com" target="_blank" rel="noreferrer">WLS</a></li>
               <li><Link href="/work/vivo">Vivo</Link></li>
             </ul>

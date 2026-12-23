@@ -4,12 +4,13 @@ import { CATEGORIES, byCategory, type Product } from "../../lib/products";
 export const metadata = {
   title: "Products — Verumsell",
   description:
-    "Every Verumsell product: occupational medicine, workplace safety and compliance software, AI governance, and the studio's other work.",
+    "Every Verumsell product: occupational medicine, workplace safety and compliance software, AI governance, an AI sales team for finding B2B clients, and the studio's other work.",
 };
 
 const DOMAIN_NOTES: Record<string, string> = {
   "Occupational Health": "Medicine, safety and compliance at work",
   "AI Governance": "Rules and controls for AI",
+  "Customer Acquisition": "New clients for small companies",
   Education: "Exam preparation",
   "Health & Wellness": "Consultation tools",
   "Sales & Training": "Practice for professionals",

@@ -17,7 +17,7 @@ export interface Product {
   slug: string;
   name: string;
   tagline: string;
-  category: "Health & Wellness" | "Education" | "Sales & Training" | "Occupational Health" | "AI Governance";
+  category: "Health & Wellness" | "Education" | "Sales & Training" | "Occupational Health" | "AI Governance" | "Customer Acquisition";
   status: Status;
   year: string;
   url?: string;
@@ -231,19 +231,20 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
-    slug: "mandate",
-    name: "Mandate",
+    slug: "custos",
+    name: "Custos",
     tagline: "Runtime control for AI agents",
     category: "AI Governance",
     status: "in-development",
     year: "2026",
-    accent: "var(--mandate-rust)",
+    logo: "/brand/custos-mark.svg",
+    accent: "var(--custos-rust)",
     accentInk: "#16181D",
     background: "linear-gradient(135deg, #F4F1EA 0%, #E6D3C4 100%)",
     description:
-      "Mandate sits between a company's AI agents and the tools they use. Every call is identified, checked against policy, recorded in a tamper-evident log, and then allowed, blocked or held for a human — before it happens, not after.",
+      "Custos sits between a company's AI agents and the tools they use. Every call is identified, checked against policy, recorded in a tamper-evident log, and then allowed, blocked or held for a human — before it happens, not after.",
     expertLayer:
-      "Built as infrastructure, not a chatbot: a single Rust gateway that runs inside the customer's network, default-deny Cedar policies, hash-chained audit records with keyed hashing of arguments for GDPR, and fail-closed behaviour on every error path. The gateway is open source; Mandate Control adds agent management, human approvals and evidence exports for the EU AI Act, NIS2 and GDPR.",
+      "Built as infrastructure, not a chatbot: a single Rust gateway that runs inside the customer's network, default-deny Cedar policies, hash-chained audit records with keyed hashing of arguments for GDPR, and fail-closed behaviour on every error path. The gateway is open source; Custos Control adds agent management, human approvals and evidence exports for the EU AI Act, NIS2 and GDPR.",
     audience:
       "European companies running AI agents in production — security, IT and compliance teams in the DACH region and Romania.",
     highlights: [
@@ -255,11 +256,36 @@ export const PRODUCTS: Product[] = [
       "Self-hosted in the customer's network; open-source gateway, Apache 2.0",
     ],
   },
+  {
+    // Has its own page (app/work/verumcrew). Verumcrew's public texts say what a client gains and
+    // never how it works: no feature lists, screenshots, steps or prices.
+    slug: "verumcrew",
+    name: "Verumcrew",
+    tagline: "An AI sales team that finds new B2B clients while you do your best work",
+    category: "Customer Acquisition",
+    status: "live",
+    year: "2026",
+    url: "https://verumcrew.com",
+    logo: "/brand/verumcrew-mark.svg",
+    accent: "var(--verumcrew)",
+    accentInk: "#46494C",
+    background: "linear-gradient(135deg, #EDEDEE 0%, #E1EFF3 100%)",
+    description:
+      "Verumcrew is an AI sales team for studios, freelancers and small companies that sell to other businesses. It keeps customer acquisition going in the background, so the customer base grows while the owner does the work.",
+    expertLayer: "Set up by hand for each business, openly AI, and built in Europe with its rules on contact and data in mind.",
+    audience: "Studios, freelancers, consultants, agencies and small companies that sell to other businesses.",
+    highlights: [
+      "Looking for clients every week, also in the busy ones",
+      "Nothing is said in your name until you agree",
+      "Openly AI, with a real person behind it",
+    ],
+  },
 ];
 
 export const CATEGORIES = [
   "Occupational Health",
   "AI Governance",
+  "Customer Acquisition",
   "Education",
   "Health & Wellness",
   "Sales & Training",

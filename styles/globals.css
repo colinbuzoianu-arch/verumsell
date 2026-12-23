@@ -34,8 +34,9 @@
   --wls-gold: #B08D2E;
   --sld-slate: #1C2226;
   --sld-steel: #7C8A94;
-  --mandate-rust: #B3401A;
-  --mandate-ink: #16181D;
+  --custos-rust: #B3401A;
+  --custos-ink: #16181D;
+  --verumcrew: #1985A1;
 
   /* ── type ──────────────────────────────────────────────── */
   --font-sans: 'Schibsted Grotesk Variable', 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
@@ -658,7 +659,7 @@ img { max-width: 100%; }
 .lang-switch-dark button + button { border-left-color: rgba(242,243,240,0.4); }
 .lang-switch-dark button[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
 
-/* ═════════════════ MANDATE PAGE ═════════════════ */
+/* ═════════════════ CUSTOS PAGE ═════════════════ */
 .m-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: end; }
 .m-stream { background: var(--ink); color: var(--paper); border-radius: 2px; overflow: hidden; font-size: 14px; }
 .m-stream-head, .m-code-head { display: flex; justify-content: space-between; gap: 12px; padding: 13px 20px; border-bottom: 1px solid rgba(242,243,240,0.14); font-size: 13px; color: rgba(242,243,240,0.6); }
@@ -735,5 +736,5 @@ img { max-width: 100%; }
   .m-time { display: none; }
   .m-problems li { grid-template-columns: 1fr; gap: 6px; }
   .m-flow-core ol, .m-scope { grid-template-columns: 1fr; }
-  .mandate-deepdive-scroll { max-height: 480px !important; }
+  .custos-deepdive-scroll { max-height: 480px !important; }
 }

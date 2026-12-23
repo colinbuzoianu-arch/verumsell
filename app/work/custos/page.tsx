@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import MandateArchitectureDeepDive from "@/components/MandateArchitectureDeepDive";
+import CustosArchitectureDeepDive from "@/components/CustosArchitectureDeepDive";
 
 export const metadata: Metadata = {
-  title: "Mandate — runtime control for AI agents | Verumsell",
+  title: "Custos — runtime control for AI agents | Verumsell",
   description:
-    "Mandate sits between a company's AI agents and the tools they use. Every call is identified, checked against policy, recorded, and then allowed, blocked or held for a person.",
-  alternates: { canonical: "https://www.verumsell.com/work/mandate" },
+    "Custos sits between a company's AI agents and the tools they use. Every call is identified, checked against policy, recorded, and then allowed, blocked or held for a person.",
+  alternates: { canonical: "https://www.verumsell.com/work/custos" },
   openGraph: {
-    title: "Mandate — runtime control for AI agents",
+    title: "Custos — runtime control for AI agents",
     description:
       "Every call an AI agent makes is identified, checked against policy, recorded, and then allowed, blocked or held for a person.",
-    url: "https://www.verumsell.com/work/mandate",
+    url: "https://www.verumsell.com/work/custos",
     type: "website",
   },
 };
@@ -42,7 +42,7 @@ const PROBLEMS = [
   },
   {
     heading: "Logs arrive after the damage.",
-    body: "Monitoring tells you what an agent did yesterday. Mandate decides what it may do in the next millisecond.",
+    body: "Monitoring tells you what an agent did yesterday. Custos decides what it may do in the next millisecond.",
   },
 ];
 
@@ -61,9 +61,9 @@ const COMPLIANCE = [
   { name: "GDPR", body: "Personal data is detected before it leaves. Self-host it, or use our control plane hosted in Frankfurt." },
 ];
 
-export default function MandatePage() {
+export default function CustosPage() {
   return (
-    <div className="mandate" style={{ ["--accent" as string]: "var(--mandate-rust)" }}>
+    <div className="custos" style={{ ["--accent" as string]: "var(--custos-rust)" }}>
       <div className="p-hero-band" aria-hidden />
 
       {/* ── HERO ── */}
@@ -75,10 +75,10 @@ export default function MandatePage() {
               <span>AI Governance</span>
               <span className="status" data-s="dev">In development</span>
             </div>
-            <h1 className="p-title">Mandate</h1>
+            <h1 className="p-title">Custos</h1>
             <p className="p-tagline">Every agent gets a badge. Every action gets checked.</p>
             <p className="prose" style={{ marginTop: 20, maxWidth: "48ch" }}>
-              Mandate sits between your AI agents and the tools they use. Each call is identified, checked
+              Custos sits between your AI agents and the tools they use. Each call is identified, checked
               against your policy, recorded, and then allowed, blocked or held for a person — before it
               happens, not after.
             </p>
@@ -91,9 +91,9 @@ export default function MandatePage() {
             </div>
           </div>
 
-          <figure className="m-stream" aria-label="Illustrative stream of Mandate decisions">
+          <figure className="m-stream" aria-label="Illustrative stream of Custos decisions">
             <div className="m-stream-head">
-              <span>mandate · live decisions</span>
+              <span>custos · live decisions</span>
               <span>tenant: acme-gmbh</span>
             </div>
             <ol>
@@ -137,7 +137,7 @@ export default function MandatePage() {
               One checkpoint on the path every agent already takes.
             </p>
             <p className="prose" style={{ marginTop: 16 }}>
-              Agents reach tools through MCP servers and APIs. Point them at Mandate instead, and every call
+              Agents reach tools through MCP servers and APIs. Point them at Custos instead, and every call
               passes four steps in a few milliseconds.
             </p>
           </div>
@@ -152,7 +152,7 @@ export default function MandatePage() {
           </div>
           <div className="m-flow-core">
             <div className="m-flow-core-head">
-              <strong>Mandate gateway</strong>
+              <strong>Custos gateway</strong>
               <span>single Rust binary</span>
             </div>
             <ol>
@@ -177,7 +177,7 @@ export default function MandatePage() {
           </div>
         </div>
 
-        <MandateArchitectureDeepDive />
+        <CustosArchitectureDeepDive />
       </section>
 
       {/* ── CAPABILITIES ── */}
@@ -282,7 +282,7 @@ export default function MandatePage() {
               ))}
             </ul>
             <p className="small" style={{ marginTop: 16 }}>
-              Mandate provides technical controls and evidence. It does not by itself make an organisation
+              Custos provides technical controls and evidence. It does not by itself make an organisation
               compliant.
             </p>
           </div>
@@ -299,7 +299,7 @@ export default function MandatePage() {
         </div>
         <div className="m-editions">
           <article>
-            <div className="m-ed-top"><strong>Mandate Gateway</strong><span>Apache 2.0</span></div>
+            <div className="m-ed-top"><strong>Custos Gateway</strong><span>Apache 2.0</span></div>
             <p>The enforcement point. Open source, written in Rust, one binary, runs next to your agents.</p>
             <ul>
               <li>MCP proxy with per-agent identity</li>
@@ -307,10 +307,10 @@ export default function MandatePage() {
               <li>Local audit log</li>
               <li>Docker or bare binary</li>
             </ul>
-            <code className="m-cli">$ mandate run --policy ./policies</code>
+            <code className="m-cli">$ custos run --policy ./policies</code>
           </article>
           <article className="dark">
-            <div className="m-ed-top"><strong>Mandate Control</strong><span>Commercial</span></div>
+            <div className="m-ed-top"><strong>Custos Control</strong><span>Commercial</span></div>
             <p>For companies running agents across teams. Self-hosted or EU cloud.</p>
             <ul>
               <li>Agent inventory and owners</li>
@@ -328,7 +328,7 @@ export default function MandatePage() {
         <div className="cta-inner">
           <div>
             <p className="small" style={{ marginBottom: 12 }}>In development, looking for design partners</p>
-            <h2 className="h-section">Running agents in production? Build Mandate with us.</h2>
+            <h2 className="h-section">Running agents in production? Build Custos with us.</h2>
           </div>
           <div className="hero-actions" style={{ marginTop: 0 }}>
             <Link className="btn" href="/contact">

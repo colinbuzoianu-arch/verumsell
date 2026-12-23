@@ -54,20 +54,39 @@ const FLAGSHIPS: Flagship[] = [
     href: "/work/statura-labs-dynamics",
   },
   {
-    slug: "mandate",
-    name: "Mandate",
+    slug: "custos",
+    name: "Custos",
     forWhom: "Teams running AI agents",
     headline: "Control over what AI agents are allowed to do.",
     summary:
-      "Mandate sits between a company's AI agents and the tools they use. Every call is identified, checked against policy and logged — then allowed, blocked or held for a person to approve.",
+      "Custos sits between a company's AI agents and the tools they use. Every call is identified, checked against policy and logged — then allowed, blocked or held for a person to approve.",
     points: [
       "Default-deny policies, versioned and checked before they go live",
       "Risky actions wait for a named person to approve them",
       "Audit log that proves it was not edited",
     ],
     status: { kind: "dev", label: "In development" },
-    accent: "var(--mandate-rust)",
-    href: "/work/mandate",
+    accent: "var(--custos-rust)",
+    logo: "/brand/custos-mark.svg",
+    href: "/work/custos",
+  },
+  {
+    slug: "verumcrew",
+    name: "Verumcrew",
+    forWhom: "Studios, freelancers and small companies",
+    headline: "Your own AI sales team, looking for new B2B clients.",
+    summary:
+      "Good work rarely brings the next client by itself. Verumcrew keeps winning new business going in the background, so a small company can grow its customer base without putting its real work on hold.",
+    points: [
+      "Looking for clients every week, also in the busy ones",
+      "Nothing is said in your name until you agree",
+      "Openly AI, with a real person behind it: you",
+    ],
+    status: { kind: "live", label: "Live, by invitation" },
+    accent: "var(--verumcrew)",
+    logo: "/brand/verumcrew-mark.svg",
+    href: "/work/verumcrew",
+    site: { label: "Visit verumcrew.com", href: "https://verumcrew.com" },
   },
 ];
 
@@ -129,10 +148,10 @@ export default function Home() {
       <section id="products" className="flagship" style={{ scrollMarginTop: 64 }}>
         <div className="wrap">
           <div className="flagship-head">
-            <h2 className="h-section">Four products for work that can&apos;t go wrong.</h2>
+            <h2 className="h-section">Five products for work that can&apos;t go wrong.</h2>
             <p>
-              Each one covers a duty a company is legally required to carry out — and is built around the
-              forms, deadlines and inspections that come with it.
+              Four are built around the duties, controls and inspections a company has to answer for. The
+              fifth looks after what keeps a small company going: its next clients.
             </p>
           </div>
           <FlagshipIndex items={FLAGSHIPS} />

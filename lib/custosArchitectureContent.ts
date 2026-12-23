@@ -113,7 +113,7 @@ const sectionsEn: Section[] = [
   },
   {
     id: "deep-control",
-    title: "Mandate Control — the management plane",
+    title: "Custos Control — the management plane",
     blocks: [
       {
         type: "ul",
@@ -264,7 +264,7 @@ const sectionsDe: Section[] = [
   },
   {
     id: "deep-control",
-    title: "Mandate Control — die Verwaltungsebene",
+    title: "Custos Control — die Verwaltungsebene",
     blocks: [
       {
         type: "ul",
@@ -395,7 +395,7 @@ const roadmapDe = [
 
 export const ARCHITECTURE_COPY: Record<Lang, ArchitectureCopy> = {
   en: {
-    panelLabel: "mandate — technical architecture",
+    panelLabel: "custos — technical architecture",
     panelSub: "for technical reviewers",
     quote:
       "Every decision the gateway makes is written and flushed to a tamper-evident, hash-chained log before the call is allowed through — not after.",
@@ -414,7 +414,7 @@ export const ARCHITECTURE_COPY: Record<Lang, ArchitectureCopy> = {
     tocStatusLabel: "Built vs. roadmap",
   },
   de: {
-    panelLabel: "mandate — technische Architektur",
+    panelLabel: "custos — technische Architektur",
     panelSub: "für technische Prüfer",
     quote:
       "Jede Entscheidung des Gateways wird geschrieben und in ein manipulationssicheres, hash-verkettetes Protokoll übertragen, bevor der Aufruf durchgelassen wird — nicht danach.",

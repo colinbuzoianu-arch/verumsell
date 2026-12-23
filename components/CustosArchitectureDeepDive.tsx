@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { ARCHITECTURE_COPY, type Lang } from "@/lib/mandateArchitectureContent";
+import { ARCHITECTURE_COPY, type Lang } from "@/lib/custosArchitectureContent";
 
 const INK = "#16181D";
 const IVORY = "#F4F1EA";
-const RUST = "var(--mandate-rust, #B3401A)";
+const RUST = "var(--custos-rust, #B3401A)";
 
 function LangToggle({ lang, onChange }: { lang: Lang; onChange: (l: Lang) => void }) {
   return (
@@ -16,7 +16,7 @@ function LangToggle({ lang, onChange }: { lang: Lang; onChange: (l: Lang) => voi
   );
 }
 
-export default function MandateArchitectureDeepDive() {
+export default function CustosArchitectureDeepDive() {
   const [lang, setLang] = useState<Lang>("en");
   const c = ARCHITECTURE_COPY[lang];
 
@@ -50,7 +50,7 @@ export default function MandateArchitectureDeepDive() {
         </p>
       </div>
 
-      <div className="mandate-deepdive-toc" style={{ display: "flex", flexWrap: "wrap", gap: 8, padding: "12px 24px 20px" }}>
+      <div className="custos-deepdive-toc" style={{ display: "flex", flexWrap: "wrap", gap: 8, padding: "12px 24px 20px" }}>
         {c.sections.map((s, i) => (
           <a
             key={s.id}
@@ -82,7 +82,7 @@ export default function MandateArchitectureDeepDive() {
         </a>
       </div>
 
-      <div className="mandate-deepdive-scroll" style={{ maxHeight: 640, overflowY: "auto", borderTop: "1px solid var(--line-soft)", background: "var(--paper-warm)" }}>
+      <div className="custos-deepdive-scroll" style={{ maxHeight: 640, overflowY: "auto", borderTop: "1px solid var(--line-soft)", background: "var(--paper-warm)" }}>
         <div style={{ padding: "8px 24px 40px" }}>
           {c.sections.map((s, i) => (
             <section key={s.id} id={s.id} style={{ scrollMarginTop: 16, padding: "32px 0", borderBottom: "1px solid var(--line-soft)" }}>

@@ -14,6 +14,8 @@ export interface Flagship {
   accent: string;
   logo?: string;
   href: string;
+  /** The product's own website, linked next to the page about it. */
+  site?: { label: string; href: string };
 }
 
 export default function FlagshipIndex({ items }: { items: Flagship[] }) {
@@ -22,7 +24,7 @@ export default function FlagshipIndex({ items }: { items: Flagship[] }) {
 
   return (
     <div className="findex">
-      <ul className="findex-list" role="tablist" aria-label="Compliance and safety products">
+      <ul className="findex-list" role="tablist" aria-label="Main products">
         {items.map((it, i) => {
           const selected = i === active;
           return (
@@ -86,6 +88,11 @@ function Card({ item }: { item: Flagship }) {
           Read about {item.name}
           <span className="bar" aria-hidden />
         </Link>
+        {item.site && (
+          <a href={item.site.href} className="link" target="_blank" rel="noopener">
+            {item.site.label}
+          </a>
+        )}
       </div>
     </article>
   );

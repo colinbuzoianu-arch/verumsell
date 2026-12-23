@@ -2,8 +2,8 @@
 const nextConfig = {
   reactStrictMode: true,
   async redirects() {
-    // Custos was renamed to Mandate (Dec 2026); keep old links working.
-    return [{ source: "/work/custos", destination: "/work/mandate", permanent: true }];
+    // Custos was briefly called Mandate (Dec 2026); keep those links working.
+    return [{ source: "/work/mandate", destination: "/work/custos", permanent: true }];
   },
   images: {
     remotePatterns: [],
