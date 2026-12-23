@@ -12,7 +12,7 @@ import CookieConsent from "../components/CookieConsent";
 export const metadata: Metadata = {
   title: "Verumsell — software built on real expertise",
   description:
-    "Verumsell builds compliance and safety software for occupational medicine, workplace safety, safety deadlines and AI agents — for Romania and the DACH region.",
+    "Verumsell builds compliance and safety software for occupational medicine, workplace safety, safety deadlines and AI agents, plus an AI sales team for finding B2B clients.",
   metadataBase: new URL("https://www.verumsell.com"),
   openGraph: {
     title: "Verumsell — software built on real expertise",

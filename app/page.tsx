@@ -116,9 +116,10 @@ export default function Home() {
         <div className="hero-foot">
           <div>
             <p className="lede">
-              Verumsell builds software for the regulated parts of running a company: occupational
-              medicine, workplace safety, compliance deadlines and AI agents. Each product starts
-              from how the work is really done and what the law really asks for.
+              Verumsell builds software for the parts of running a company you can&apos;t leave to chance:
+              occupational medicine, workplace safety, compliance deadlines, control over AI agents, and
+              finding new B2B clients with an AI sales team. Each product starts from how the work is really
+              done and what the law really asks for.
             </p>
             <div className="hero-actions">
               <Link href="#products" className="btn">
